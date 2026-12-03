@@ -15,3 +15,5 @@ Repo: `TurkeyClock` (owner harshharsh90906-star). Project files yahin hain; `nod
 
 ## Step 3 — AltStore se iPhone me install karo
 AltStore (PC) se unsigned IPA sideload karo. Free Apple ID se install ki hui app har 7 din me expire hoti hai; AltServer Wi-Fi pe khud refresh kar deta hai.
+
+<!-- build re-trigger: run #1 failed before starting (GitHub macOS runner capacity); re-running via this commit -->
