@@ -212,9 +212,11 @@ function main() {
   const group = project.addPbxGroup([], WIDGET_NAME, WIDGET_NAME, '"<group>"');
   attachGroupToMainGroup(project, group.uuid, WIDGET_NAME);
 
-  // 6. Sources + Frameworks phases for the widget target.
+  // 6. Sources + Frameworks + Resources phases for the widget target,
+  // matching what Xcode creates for a Widget Extension target.
   project.addBuildPhase([], 'PBXSourcesBuildPhase', 'Sources', widgetUuid);
   project.addBuildPhase([], 'PBXFrameworksBuildPhase', 'Frameworks', widgetUuid);
+  project.addBuildPhase([], 'PBXResourcesBuildPhase', 'Resources', widgetUuid);
 
   // 7. Swift source into the group and the Sources phase.
   // (The Info.plist needs no file reference: INFOPLIST_FILE points at it.)
@@ -239,7 +241,11 @@ function main() {
   if (!widgetUuidAfterWrite) fail('verification failed: widget target missing after write');
   const widgetTarget = objectsOf(verify).PBXNativeTarget[widgetUuidAfterWrite];
   const phaseComments = widgetTarget.buildPhases.map((p) => p.comment);
-  if (!phaseComments.includes('Sources') || !phaseComments.includes('Frameworks')) {
+  if (
+    !phaseComments.includes('Sources') ||
+    !phaseComments.includes('Frameworks') ||
+    !phaseComments.includes('Resources')
+  ) {
     fail(`verification failed: widget target phases are [${phaseComments.join(', ')}]`);
   }
   const widgetConfigs = objectsOf(verify)
