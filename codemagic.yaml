@@ -69,6 +69,10 @@ workflows:
           npm ci
           npx cap add ios
           npx cap sync ios
+      - name: Add Turkey Clock widget extension
+        script: |
+          cd turkey-clock
+          node scripts/add-widget-extension.js
       - name: Build unsigned IPA (no Apple Developer account needed)
         script: |
           set -e
