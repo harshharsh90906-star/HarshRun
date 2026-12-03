@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Turkey Clock</title>
+    <script id="hatch-space-target">
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const root = document.documentElement;
+      if (params.get("hatch_target") === "tv") root.dataset.hatchTarget = "tv";
+      const widget = params.get("hatch_view") === "widget";
+      root.dataset.hatchView = widget ? "widget" : "app";
+      if (widget) {
+        root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+        root.dataset.hatchInstance = params.get("hatch_instance") || "";
+        const sizes = ["small", "medium", "large", "watch", "watch_round"];
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        const style = document.createElement("style");
+        style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+        document.head.prepend(style);
+      }
+    })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f2f3f5;
+        --ink: #121417;
+        --ink-3: #6b7280;
+        --red: #e30a17;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c0d0f;
+          --ink: #f4f5f7;
+          --ink-3: #8b929e;
+          --red: #ff2b36;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      html[data-hatch-view="widget"] .app { display: none; }
+      .widget-view { display: none; }
+      html[data-hatch-view="widget"] .widget-view { display: flex; }
+
+      .app {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 14px;
+        padding: 24px 16px;
+        max-width: 100%;
+      }
+      .digital {
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.03em;
+        line-height: .95;
+        font-size: clamp(3.2rem, 14.5vw, 8.5rem);
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .digital .sec { font-size: .42em; color: var(--ink-3); font-weight: 700; }
+      .digital .colon { color: var(--red); }
+      .ampm {
+        margin-top: clamp(8px, 2.2vw, 20px);
+        background: var(--red); color: #fff;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-weight: 800; letter-spacing: .06em;
+        font-size: clamp(1rem, 3.6vw, 1.6rem);
+        padding: 8px 14px; border-radius: 10px;
+        line-height: 1;
+        min-width: 74px; text-align: center;
+      }
+
+      /* TV */
+      html[data-hatch-target="tv"] .digital { font-size: clamp(6rem, 16vw, 14rem); }
+
+      /* ---------- Widget ---------- */
+      .widget-view {
+        width: 100vw; height: 100vh;
+        align-items: center; justify-content: center;
+        text-align: center; padding: 10px;
+        color: var(--ink);
+      }
+      .w-time {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; line-height: 1;
+        font-size: 2.3rem; color: var(--ink); white-space: nowrap;
+      }
+      .w-time .w-sec { font-size: .5em; color: var(--ink-3); }
+      .w-time .w-ampm { color: var(--red); font-size: .5em; margin-left: 5px; }
+      html[data-hatch-size="medium"] .w-time { font-size: 3rem; }
+      html[data-hatch-size="large"] .w-time { font-size: 3.9rem; }
+      html[data-hatch-size="watch"] .w-time,
+      html[data-hatch-size="watch_round"] .w-time { font-size: 1.85rem; }
+      html[data-hatch-size="watch_round"] .widget-view { padding: 26px; }
+    </style>
+  </head>
+  <body>
+
+    <main class="app" aria-label="Current time in Turkey">
+      <div class="digital" id="digital">--<span class="colon">:</span>--<span class="colon">:</span><span class="sec">--</span></div>
+      <div class="ampm" id="ampm">--</div>
+    </main>
+
+    <section class="widget-view" aria-label="Turkey time widget">
+      <div class="w-time" id="w-time">--:--<span class="w-sec">:--</span><span class="w-ampm">--</span></div>
+    </section>
+
+    <script>
+      (function () {
+        var TZ_TR = "Europe/Istanbul";
+
+        var digital = document.getElementById("digital");
+        var ampmEl = document.getElementById("ampm");
+        var wTime = document.getElementById("w-time");
+
+        function parts(tz, date) {
+          var fmt = new Intl.DateTimeFormat("en-US", {
+            timeZone: tz, hourCycle: "h23",
+            hour: "numeric", minute: "numeric", second: "numeric"
+          });
+          var out = {};
+          fmt.formatToParts(date).forEach(function (p) { out[p.type] = p.value; });
+          return { h: parseInt(out.hour, 10) % 24, m: parseInt(out.minute, 10), s: parseInt(out.second, 10) };
+        }
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+        function tick() {
+          var now = new Date();
+          var t = parts(TZ_TR, now);
+          var isPM = t.h >= 12;
+          var h12 = t.h % 12; if (h12 === 0) h12 = 12;
+          var ap = isPM ? "PM" : "AM";
+
+          digital.innerHTML = pad(h12) + '<span class="colon">:</span>' + pad(t.m) + '<span class="colon">:</span><span class="sec">' + pad(t.s) + "</span>";
+          ampmEl.textContent = ap;
+
+          wTime.innerHTML = pad(h12) + ":" + pad(t.m) + '<span class="w-sec">:' + pad(t.s) + '</span><span class="w-ampm">' + ap + "</span>";
+        }
+
+        tick();
+        // Align ticks to the wall-clock second so the seconds flip cleanly.
+        setTimeout(function () {
+          tick();
+          setInterval(tick, 1000);
+        }, 1000 - (Date.now() % 1000) + 20);
+      })();
+    </script>
+  </body>
+</html>
