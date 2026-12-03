@@ -1,0 +1,62 @@
+name: Build Turkey Clock IPA
+
+on:
+  push:
+    paths:
+      - 'turkey-clock/**'
+      - '.github/workflows/build-turkey-clock-ipa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: turkey-clock
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Add iOS platform and sync
+        run: |
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Build unsigned IPA
+        run: |
+          set -e
+          cd ios/App
+          xcodebuild -project App.xcodeproj -target App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$GITHUB_WORKSPACE/build" build
+          APP_PATH="$GITHUB_WORKSPACE/build/App.app"
+          if [ ! -d "$APP_PATH" ]; then echo "ERROR: App.app not found"; ls -la "$GITHUB_WORKSPACE/build"; exit 1; fi
+          du -sh "$APP_PATH"
+          mkdir -p "$GITHUB_WORKSPACE/Payload"
+          cp -r "$APP_PATH" "$GITHUB_WORKSPACE/Payload/"
+          cd "$GITHUB_WORKSPACE" && zip -r TurkeyClock-unsigned.ipa Payload
+          ls -lh TurkeyClock-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TurkeyClock-unsigned
+          path: TurkeyClock-unsigned.ipa
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          gh release view turkey-clock-v1 >/dev/null 2>&1 || gh release create turkey-clock-v1 --title "Turkey Clock IPA" --notes "Unsigned IPA for the Turkey Clock app (live Istanbul time)."
+          gh release upload turkey-clock-v1 TurkeyClock-unsigned.ipa --clobber
+          echo "Release: https://github.com/${{ github.repository }}/releases/tag/turkey-clock-v1"
