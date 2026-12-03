@@ -90,6 +90,21 @@ workflows:
           du -sh "$APP_PATH"
           mkdir -p "$CM_BUILD_DIR/Payload"
           cp -r "$APP_PATH" "$CM_BUILD_DIR/Payload/"
+          # Fix: Xcode did not write PkgInfo into the script-created widget
+          # extension, and ESign/iOS installers expect it there. Write it
+          # directly, and bump the version so this build is distinct.
+          APPEX_PATH="$CM_BUILD_DIR/Payload/App.app/PlugIns/TurkeyClockWidget.appex"
+          if [ -d "$APPEX_PATH" ]; then
+            printf 'XPC!????' > "$APPEX_PATH/PkgInfo"
+            echo "PkgInfo written to widget appex:"
+            ls -l "$APPEX_PATH"
+            /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.1" "$APPEX_PATH/Info.plist"
+            /usr/libexec/PlistBuddy -c "Set :CFBundleVersion 2" "$APPEX_PATH/Info.plist"
+          else
+            echo "ERROR: widget appex not found at $APPEX_PATH"; exit 1
+          fi
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.1" "$CM_BUILD_DIR/Payload/App.app/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion 2" "$CM_BUILD_DIR/Payload/App.app/Info.plist"
           cd "$CM_BUILD_DIR" && zip -r TurkeyClock-unsigned.ipa Payload
           ls -lh TurkeyClock-unsigned.ipa
     artifacts:
