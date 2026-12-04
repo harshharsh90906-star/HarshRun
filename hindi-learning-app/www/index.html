@@ -57,6 +57,7 @@
   .gate-save input:checked::after{content:"";width:12px;height:7px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
   .gate-save input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   .gate-btn{margin-top:22px;width:100%}
+  .gate-ver{margin:16px 0 0;color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:.04em}
 
   /* ============ PAGE 1 — WELCOME / LANGUAGE SETUP (no scroll) ============ */
   #page-setup.active{display:flex}
@@ -194,8 +195,19 @@
       <span>Save key for next time</span>
     </label>
     <button class="start-btn gate-btn" id="gateBtn" type="button"><span>Login</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+    <p class="gate-ver">Version 2.0 — Key Login Edition</p>
   </div>
 </section>
+<script>
+/* Gate first, always: keep every other screen hidden until the main script
+   unlocks the app after a correct key. Runs immediately, before the main
+   script, so no other page can flash or open first in the app WebView. */
+(function(){
+  var gate=document.getElementById("page-gate");
+  document.querySelectorAll(".screen").forEach(function(sc){ sc.classList.toggle("active", sc===gate); });
+  document.body.classList.add("locked");
+})();
+</script>
 
 <!-- ================= PAGE 1 : WELCOME + LANGUAGE PICKERS ================= -->
 <section class="screen" id="page-setup">
@@ -1572,7 +1584,11 @@ function applyUI(){
 }
 
 /* ============ NAVIGATION ============ */
+var gateUnlocked = false;
 function showScreen(id){
+  /* Hard lock: until the key gate is passed, no screen except the gate
+     itself can be shown — no button, restore or deep link can skip it. */
+  if(!gateUnlocked && id!=="page-gate"){ id = "page-gate"; }
   document.querySelectorAll(".screen").forEach(function(sc){ sc.classList.toggle("active", sc.id===id); });
   document.body.classList.toggle("locked", id==="page-setup" || id==="page-gate");
   window.scrollTo(0,0);
@@ -1676,6 +1692,7 @@ function tryGate(){
       if(gateSaveBox.checked){ localStorage.setItem(GATE_STORE_KEY, GATE_KEY); }
       else{ localStorage.removeItem(GATE_STORE_KEY); }
     }catch(e){}
+    gateUnlocked = true;
     showScreen("page-setup");
   }else{
     gateErr.hidden = false;

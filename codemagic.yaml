@@ -124,6 +124,13 @@ workflows:
           npm ci
           npx cap add ios
           npx cap sync ios
+      - name: Generate app icons
+        script: |
+          cd hindi-learning-app
+          base64 -d assets/icon.png.b64 > assets/icon.png
+          base64 -d assets/icon-foreground.png.b64 > assets/icon-foreground.png
+          base64 -d assets/icon-background.png.b64 > assets/icon-background.png
+          npx @capacitor/assets generate --ios
       - name: Build unsigned IPA (no Apple Developer account needed)
         script: |
           set -e
