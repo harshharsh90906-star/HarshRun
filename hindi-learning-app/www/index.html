@@ -15,6 +15,7 @@
     --ink:#182430; --muted:#5C6B78; --line:#DCE2E7;
     --accent:#0B6B4F; --accent-dark:#08523C; --accent-soft:#E2EFE9;
     --warn:#FFF3D6; --warnink:#6A4A00;
+    --err:#B3261E;
     --shadow:0 1px 2px rgba(24,36,48,.05),0 4px 14px rgba(24,36,48,.05);
     --radius:12px;
   }
@@ -24,6 +25,7 @@
       --ink:#ECF0F3; --muted:#98A5B1; --line:#28323C;
       --accent:#3BB68C; --accent-dark:#8AD8B9; --accent-soft:#123126;
       --warn:#3A2E10; --warnink:#FFD98A;
+      --err:#F2B8B5;
       --shadow:0 1px 2px rgba(0,0,0,.35);
     }
   }
@@ -38,6 +40,23 @@
   .tam{font-family:"Noto Sans Tamil","Noto Sans",sans-serif}
   .screen{display:none}
   .screen.active{display:block}
+
+  /* ============ PAGE 0 — KEY GATE (first page, no scroll) ============ */
+  #page-gate.active{display:flex}
+  #page-gate{flex-direction:column;align-items:center;justify-content:center;height:100dvh;overflow:hidden;padding:24px 18px calc(24px + env(safe-area-inset-bottom));background:var(--bg)}
+  .gate-in{width:100%;max-width:400px;text-align:center}
+  .gate-ic{display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:16px;background:var(--accent-soft);color:var(--accent);margin-bottom:6px}
+  #page-gate h1{font-family:"Archivo",sans-serif;font-size:clamp(24px,5.5vw,32px);line-height:1.15;margin:14px 0 8px;font-weight:700;letter-spacing:-.02em}
+  .gate-sub{margin:0 auto 24px;color:var(--muted);font-size:14.5px;line-height:1.55}
+  .gate-input{width:100%;font-size:18px;font-weight:600;letter-spacing:.14em;text-align:center;padding:15px 16px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);outline:0;text-transform:uppercase}
+  .gate-input:focus{border-color:var(--accent)}
+  .gate-err{margin:12px 0 0;color:var(--err);font-weight:600;font-size:14px;line-height:1.45}
+  .gate-save{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;cursor:pointer;font-size:14.5px;font-weight:600;color:var(--ink);-webkit-tap-highlight-color:transparent}
+  .gate-save input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:0;border:1.5px solid var(--line);border-radius:7px;background:var(--card);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+  .gate-save input:checked{background:var(--accent);border-color:var(--accent)}
+  .gate-save input:checked::after{content:"";width:12px;height:7px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+  .gate-save input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .gate-btn{margin-top:22px;width:100%}
 
   /* ============ PAGE 1 — WELCOME / LANGUAGE SETUP (no scroll) ============ */
   #page-setup.active{display:flex}
@@ -162,8 +181,24 @@
 </head>
 <body>
 
+<!-- ================= PAGE 0 : KEY GATE ================= -->
+<section class="screen active" id="page-gate">
+  <div class="gate-in">
+    <span class="gate-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+    <h1>Enter key for login</h1>
+    <p class="gate-sub">Type the key to open the app.</p>
+    <input class="gate-input" id="gateKey" type="text" placeholder="ENTER KEY" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Enter key for login">
+    <p class="gate-err" id="gateErr" role="alert" hidden>Wrong key. Please try again.</p>
+    <label class="gate-save" for="gateSave">
+      <input type="checkbox" id="gateSave">
+      <span>Save key for next time</span>
+    </label>
+    <button class="start-btn gate-btn" id="gateBtn" type="button"><span>Login</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </div>
+</section>
+
 <!-- ================= PAGE 1 : WELCOME + LANGUAGE PICKERS ================= -->
-<section class="screen active" id="page-setup">
+<section class="screen" id="page-setup">
   <div class="setup-in">
     <span class="setup-badge" id="setupBadge">Hindi • தமிழ் • English — with audio</span>
     <h1 id="welcomeTitle">Welcome To Language <span class="hl">learning platform</span></h1>
@@ -1539,7 +1574,7 @@ function applyUI(){
 /* ============ NAVIGATION ============ */
 function showScreen(id){
   document.querySelectorAll(".screen").forEach(function(sc){ sc.classList.toggle("active", sc.id===id); });
-  document.body.classList.toggle("locked", id==="page-setup");
+  document.body.classList.toggle("locked", id==="page-setup" || id==="page-gate");
   window.scrollTo(0,0);
 }
 document.getElementById("defaultLang").addEventListener("change", function(){
@@ -1623,9 +1658,37 @@ listSearchClear.addEventListener("click", function(){
   listSearchInput.focus();
 });
 
+/* ============ KEY GATE ============ */
+var GATE_KEY = "ANCY";
+var GATE_STORE_KEY = "hl_gate_saved_key";
+var gateInput = document.getElementById("gateKey");
+var gateSaveBox = document.getElementById("gateSave");
+var gateErr = document.getElementById("gateErr");
+try{
+  var savedKey = localStorage.getItem(GATE_STORE_KEY);
+  if(savedKey){ gateInput.value = savedKey; gateSaveBox.checked = true; }
+}catch(e){}
+function tryGate(){
+  var v = gateInput.value.trim().toUpperCase();
+  if(v === GATE_KEY){
+    gateErr.hidden = true;
+    try{
+      if(gateSaveBox.checked){ localStorage.setItem(GATE_STORE_KEY, GATE_KEY); }
+      else{ localStorage.removeItem(GATE_STORE_KEY); }
+    }catch(e){}
+    showScreen("page-setup");
+  }else{
+    gateErr.hidden = false;
+    gateInput.select();
+  }
+}
+document.getElementById("gateBtn").addEventListener("click", tryGate);
+gateInput.addEventListener("keydown", function(e){ if(e.key==="Enter") tryGate(); });
+gateInput.addEventListener("input", function(){ gateErr.hidden = true; });
+
 /* ============ INIT ============ */
 applyUI();
-showScreen("page-setup");
+showScreen("page-gate");
 </script>
 </body>
 </html>
