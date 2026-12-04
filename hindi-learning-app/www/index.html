@@ -1,0 +1,1631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Language Learning Platform — Learn Hindi with Tamil &amp; English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F8F9; --card:#FFFFFF; --card2:#EEF1F3;
+    --ink:#182430; --muted:#5C6B78; --line:#DCE2E7;
+    --accent:#0B6B4F; --accent-dark:#08523C; --accent-soft:#E2EFE9;
+    --warn:#FFF3D6; --warnink:#6A4A00;
+    --shadow:0 1px 2px rgba(24,36,48,.05),0 4px 14px rgba(24,36,48,.05);
+    --radius:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0F1419; --card:#171E26; --card2:#1F2831;
+      --ink:#ECF0F3; --muted:#98A5B1; --line:#28323C;
+      --accent:#3BB68C; --accent-dark:#8AD8B9; --accent-soft:#123126;
+      --warn:#3A2E10; --warnink:#FFD98A;
+      --shadow:0 1px 2px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{touch-action:manipulation}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body.locked{overflow:hidden;height:100dvh}
+  button,select,input{font-family:inherit}
+  button{min-height:40px}
+  .dev{font-family:"Noto Sans Devanagari","Noto Sans",sans-serif}
+  .tam{font-family:"Noto Sans Tamil","Noto Sans",sans-serif}
+  .screen{display:none}
+  .screen.active{display:block}
+
+  /* ============ PAGE 1 — WELCOME / LANGUAGE SETUP (no scroll) ============ */
+  #page-setup.active{display:flex}
+  #page-setup{flex-direction:column;align-items:center;justify-content:center;height:100dvh;overflow:hidden;padding:24px 18px calc(24px + env(safe-area-inset-bottom));background:var(--bg)}
+  .setup-in{width:100%;max-width:860px;text-align:center}
+  .setup-badge{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:600;font-size:12.5px;padding:6px 12px;border-radius:999px}
+  #page-setup h1{font-family:"Archivo",sans-serif;font-size:clamp(28px,6vw,44px);line-height:1.12;margin:18px 0 12px;font-weight:700;letter-spacing:-.02em}
+  #page-setup h1 .hl{color:var(--accent)}
+  .setup-sub{margin:0 auto;color:var(--muted);font-size:15px;line-height:1.55;max-width:520px}
+  .pickers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px;text-align:left}
+  @media(max-width:380px){.pickers{gap:9px}}
+  .picker label{display:block;font-family:"Archivo",sans-serif;font-weight:600;font-size:14.5px;margin:0 2px 8px;line-height:1.35;min-height:40px}
+  @media(max-width:480px){.picker label{font-size:13px;min-height:36px}}
+  .picker .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px}
+  .picker select{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-size:16.5px;font-weight:600;padding:12px 30px 12px 10px;cursor:pointer;appearance:none;-webkit-appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%235C6B78" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');background-repeat:no-repeat;background-position:right 8px center}
+  .picker .note{margin:8px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+  .start-btn{margin-top:30px;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--accent);color:#fff;border:0;border-radius:10px;font-family:"Archivo",sans-serif;font-weight:600;font-size:16.5px;padding:15px 38px;cursor:pointer;min-height:54px;width:100%;max-width:420px}
+  .start-btn:active{transform:scale(.985)}
+  @media(max-height:600px){
+    #page-setup h1{font-size:26px;margin:10px 0 8px}
+    .setup-sub{font-size:13.5px}
+    .pickers{margin-top:16px}
+    .picker label{min-height:0}
+    .picker select{padding-top:8px;padding-bottom:8px}
+    .start-btn{margin-top:16px;min-height:48px;padding:12px 30px}
+  }
+
+  /* ============ PAGE 2 — SEARCH + LEVELS ============ */
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+  .page2-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0 4px}
+  .ghost-btn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 14px;font-weight:600;font-size:13.5px;cursor:pointer}
+  .ghost-btn:active{transform:scale(.97)}
+  .learnt-chip{font-size:13px;font-weight:600;color:var(--accent-dark);background:var(--accent-soft);padding:7px 12px;border-radius:8px;border:0;font-family:inherit;cursor:pointer;min-height:36px}
+  .learnt-chip:active{transform:scale(.97)}
+  .level-row.learned-row .ic{background:var(--accent-soft);border-color:transparent}
+  .search-wrap{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 12px}
+  .search-box{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 16px;box-shadow:var(--shadow)}
+  .search-box svg{flex:none;color:var(--muted)}
+  .search-box input{flex:1;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px;min-height:52px;min-width:0}
+  .search-box input::-webkit-search-cancel-button,.search-box input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+  .search-clear{flex:none;border:0;background:var(--card2);color:var(--muted);border-radius:999px;width:30px;height:30px;min-height:30px;font-size:15px;font-weight:700;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
+  .search-clear.show{display:inline-flex}
+  .level-rows{display:grid;gap:10px;margin-top:6px}
+  .level-row{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;cursor:pointer;color:var(--ink);box-shadow:var(--shadow)}
+  .level-row:active{transform:scale(.99)}
+  .level-row .ic{flex:none;width:44px;height:44px;border-radius:9px;background:var(--card2);border:1px solid var(--line);color:var(--accent);display:flex;align-items:center;justify-content:center}
+  .level-row .tx{flex:1;min-width:0}
+  .level-row h3{margin:0 0 3px;font-family:"Archivo",sans-serif;font-size:17px;line-height:1.25;font-weight:600}
+  .level-row p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
+  .level-row .count{flex:none;background:var(--card2);color:var(--muted);font-weight:600;font-size:12px;padding:5px 10px;border-radius:7px;white-space:nowrap}
+  .level-row .arrow{flex:none;color:var(--muted)}
+  .result-line{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:16px 2px 10px;flex-wrap:wrap}
+  .result-line p{margin:0;font-size:13.5px;color:var(--muted);font-weight:600}
+  .result-line .rtitle{font-family:"Archivo",sans-serif;font-size:17px;color:var(--ink);font-weight:600}
+
+  /* ============ TRANSLATOR RESULT ============ */
+  #transArea{margin-top:2px}
+  #transArea:empty{display:none}
+  .trans-card{background:var(--card);border:1.5px solid var(--accent);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
+  .trans-card.speaking{outline:2px solid var(--accent);outline-offset:1px}
+  .trans-card.err{border-color:var(--line);color:var(--muted);font-weight:600;font-size:14.5px;line-height:1.55;display:block}
+  .trans-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .trans-title{font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;color:var(--ink)}
+  .trans-loading{color:var(--muted);font-weight:600;font-size:14.5px;padding:2px 0}
+  /* ============ NEW TRANSLATOR (gtx + MyMemory) ============ */
+  .search-row{display:flex;gap:8px;align-items:stretch}
+  .search-row .search-box{flex:1;min-width:0}
+  .translate-btn{flex:none;background:var(--accent);color:#fff;border:0;border-radius:10px;font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;padding:0 18px;cursor:pointer;min-height:52px;box-shadow:var(--shadow)}
+  .translate-btn:active{transform:scale(.97)}
+  #offlineBar{background:var(--warn);color:var(--warnink);border-radius:10px;padding:14px 16px;margin-top:10px;font-size:14.5px;line-height:1.5}
+  #offlineBar[hidden]{display:none}
+  #offlineBar b{display:block;margin-bottom:2px}
+  #offlineBar .offline-refresh{margin-top:10px;background:var(--accent);color:#fff;border:0;padding:10px 18px;font-weight:600;border-radius:10px;cursor:pointer;font-size:14px}
+  #transArea .trans-head{margin:14px 2px 8px}
+  .tres{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+  .tres .l{font-size:13px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .tres .t{font-size:20px;margin-top:4px;word-break:break-word;line-height:1.4;color:var(--ink)}
+  .spk{background:transparent;color:var(--accent);border:1.5px solid var(--accent);padding:5px 13px;font-size:13px;font-weight:600;border-radius:999px;cursor:pointer;min-height:32px}
+  .spk.playing{opacity:.6}
+
+  /* ============ WORD CARDS ============ */
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:980px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  .wcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
+  .wcard.speaking{outline:2px solid var(--accent);outline-offset:1px}
+  .wcard.is-learnt{border-color:var(--accent)}
+  .wtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .tag{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--card2);border:1px solid var(--line);padding:4px 9px;border-radius:6px}
+  .tag.lvl{color:var(--accent-dark);background:var(--accent-soft);border-color:transparent}
+  .target{font-family:"Archivo","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans",sans-serif;font-size:25px;font-weight:700;line-height:1.3;word-break:break-word}
+  .target.long{font-size:19px}
+  .roman{font-size:14px;color:var(--muted);font-weight:600;font-style:italic}
+  .meanings{display:grid;gap:6px;background:var(--card2);border-radius:9px;padding:10px 12px}
+  .mrow{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.45}
+  .mrow .k{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.05em;padding:3px 7px;border-radius:5px;margin-top:1px;background:var(--card);color:var(--muted);border:1px solid var(--line)}
+  .audio-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+  .abtn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:13px;padding:9px 10px;cursor:pointer;min-height:42px}
+  .abtn:active{transform:scale(.97)}
+  .abtn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+  .abtn.rep{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .abtn.playing{opacity:.65}
+  .learnt-btn{align-self:flex-start;border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;cursor:pointer;padding:6px 4px;min-height:36px}
+  .learnt-btn.on{color:var(--accent)}
+  .empty{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);padding:28px 18px;text-align:center;color:var(--muted);font-weight:600}
+  .list-head{display:flex;align-items:center;gap:12px;padding:16px 0 6px}
+  .list-head h2{font-family:"Archivo",sans-serif;font-size:21px;margin:0;line-height:1.25;font-weight:600}
+  .list-head p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+  footer{margin-top:36px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px;line-height:1.6}
+  .pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+  .pager[hidden]{display:none}
+  .pager-btn{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:#fff;border:0;border-radius:9px;font-family:"Archivo",sans-serif;font-weight:600;font-size:14.5px;padding:12px 20px;cursor:pointer;min-height:46px}
+  .pager-btn.prev{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .pager-btn:disabled{opacity:.38;cursor:default}
+  .pager-btn:not(:disabled):active{transform:scale(.97)}
+  .pager-info{font-weight:600;font-size:13.5px;color:var(--muted);text-align:center;white-space:nowrap}
+  .ta-roman{font-style:normal}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(90px);background:#182430;color:#F2F5F7;padding:11px 18px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .25s;z-index:50;max-width:92vw;text-align:center}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 : WELCOME + LANGUAGE PICKERS ================= -->
+<section class="screen active" id="page-setup">
+  <div class="setup-in">
+    <span class="setup-badge" id="setupBadge">Hindi • தமிழ் • English — with audio</span>
+    <h1 id="welcomeTitle">Welcome To Language <span class="hl">learning platform</span></h1>
+    <p class="setup-sub" id="welcomeSub">Pick your language, then the language you want to learn. Every word comes with meaning and clear, slow audio.</p>
+    <div class="pickers">
+      <div class="picker">
+        <label for="defaultLang" id="defaultLangLabel">Choose your default lang</label>
+        <div class="box">
+          <select id="defaultLang" aria-label="Choose your default language">
+            <option value="en" selected>English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="ta">தமிழ்</option>
+          </select>
+        </div>
+        <p class="note" id="defaultNote">This will be the app's default language.</p>
+      </div>
+      <div class="picker">
+        <label for="learnLang" id="learnLangLabel">Which lang u want to learn</label>
+        <div class="box">
+          <select id="learnLang" aria-label="Which language do you want to learn">
+            <option value="hi" selected>हिन्दी</option>
+            <option value="ta">தமிழ்</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+        <p class="note" id="learnNote">You will learn this language, word by word.</p>
+      </div>
+    </div>
+    <button class="start-btn" id="startBtn" type="button"><span id="startText">Start Learning</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<!-- ================= PAGE 2 : SEARCH + LEVELS ================= -->
+<div class="screen" id="page-home">
+  <div class="wrap">
+    <div class="page2-top">
+      <button class="ghost-btn" id="changeLangBtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span id="changeLangText">Languages</span></button>
+      <button class="learnt-chip" id="learntChip" type="button">✓ 0 learnt</button>
+    </div>
+
+    <div class="search-wrap">
+      <div class="search-row">
+        <label class="search-box">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input id="searchInput" type="search" placeholder="Type any word — Hindi, Tamil or English…" autocomplete="off" aria-label="Translate or search any word">
+          <button class="search-clear" id="searchClear" type="button" aria-label="Clear search">✕</button>
+        </label>
+        <button class="translate-btn" id="translateBtn" type="button">Translate</button>
+      </div>
+      <div id="offlineBar" role="alert" hidden>
+        <b>No internet connection</b>
+        Please make sure you turn on your internet, then tap Refresh.
+        <br><button type="button" class="offline-refresh js-refresh">⟳ Refresh</button>
+      </div>
+    </div>
+
+    <div class="level-rows" id="levelRows">
+      <button class="level-row" type="button" data-open-level="1">
+        <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg></span>
+        <span class="tx"><h3 id="rowTitle1">Learn Basic</h3><p id="rowDesc1">Basic learning of chosen language (with Audio)</p></span>
+        <span class="count" id="rowCount1">60 words</span>
+        <span class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+      </button>
+      <button class="level-row" type="button" data-open-level="2">
+        <span class="ic teal"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg></span>
+        <span class="tx"><h3 id="rowTitle2">Next Level</h3><p id="rowDesc2">Useful everyday phrases (with Audio)</p></span>
+        <span class="count" id="rowCount2">48 phrases</span>
+        <span class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+      </button>
+      <button class="level-row" type="button" data-open-level="3">
+        <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9 9 0 0 1 0 13.2"/></svg></span>
+        <span class="tx"><h3 id="rowTitle3">Next Level</h3><p id="rowDesc3">Full sentences for real conversation (with Audio)</p></span>
+        <span class="count" id="rowCount3">36 sentences</span>
+        <span class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+      </button>
+      <button class="level-row learned-row" type="button" data-open-level="4">
+        <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span class="tx"><h3 id="rowTitle4">Learned</h3><p id="rowDesc4">Words you marked as learned (with Audio)</p></span>
+        <span class="count" id="rowCount4">0 words</span>
+        <span class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+      </button>
+    </div>
+
+    <div id="searchResults" hidden>
+      <div id="transArea" aria-live="polite"></div>
+      <div class="result-line">
+        <p class="rtitle" id="searchTitle">Search results</p>
+        <p id="searchCount"></p>
+      </div>
+      <main class="grid" id="searchGrid" aria-live="polite"></main>
+    <nav class="pager" id="searchPager" hidden aria-label="Search results pages">
+      <button type="button" class="pager-btn prev" id="searchPrevBtn">‹ <span data-pager-prev>Previous</span></button>
+      <span class="pager-info" id="searchPageInfo"></span>
+      <button type="button" class="pager-btn" id="searchNextBtn"><span data-pager-next>Next</span> ›</button>
+    </nav>
+      <div class="empty" id="searchEmpty" hidden>No words found. Try a different search.</div>
+    </div>
+
+    <footer id="pageFooter">Audio uses your phone or browser's built-in voice. Single words play slowly, twice, so every sound is clear. If a voice for a language is not available on your device, the browser will use its closest voice instead.</footer>
+  </div>
+</div>
+
+<!-- ================= WORD LIST (a level, opened from Page 2) ================= -->
+<div class="screen" id="page-list">
+  <div class="wrap">
+    <div class="list-head">
+      <button class="ghost-btn" id="listBackBtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span id="listBackText">Back</span></button>
+      <div>
+        <h2 id="listTitle">Learn Basic</h2>
+        <p id="listSub"></p>
+      </div>
+    </div>
+    <div class="search-wrap" style="padding-top:4px">
+      <label class="search-box">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="listSearchInput" type="search" placeholder="Search in this section…" autocomplete="off" aria-label="Search in this section">
+        <button class="search-clear" id="listSearchClear" type="button" aria-label="Clear search">✕</button>
+      </label>
+    </div>
+    <main class="grid" id="listGrid" aria-live="polite" style="margin-top:2px"></main>
+    <nav class="pager" id="listPager" hidden aria-label="Section pages">
+      <button type="button" class="pager-btn prev" id="listPrevBtn">‹ <span data-pager-prev>Previous</span></button>
+      <span class="pager-info" id="listPageInfo"></span>
+      <button type="button" class="pager-btn" id="listNextBtn"><span data-pager-next>Next</span> ›</button>
+    </nav>
+    <div class="empty" id="listEmpty" hidden>No words found. Try a different search.</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ============ DATA — 144 entries ============ */
+/* h=Hindi(Devanagari) r=Roman t=Tamil e=English c=Category l=Level */
+var WORDS = [
+/* ---- LEVEL 1 : BASIC SINGLE WORDS (60) ---- */
+{h:"नमस्ते",r:"Namaste",t:"வணக்கம்",e:"Hello / Greetings",c:"Greetings",l:1},
+{h:"धन्यवाद",r:"Dhanyavaad",t:"நன்றி",e:"Thank you",c:"Greetings",l:1},
+{h:"हाँ",r:"Haan",t:"ஆம்",e:"Yes",c:"Greetings",l:1},
+{h:"नहीं",r:"Nahi",t:"இல்லை",e:"No",c:"Greetings",l:1},
+{h:"अलविदा",r:"Alvida",t:"பிரியாவிடை",e:"Goodbye",c:"Greetings",l:1},
+{h:"सुबह",r:"Subah",t:"காலை",e:"Morning",c:"Time",l:1},
+{h:"रात",r:"Raat",t:"இரவு",e:"Night",c:"Time",l:1},
+{h:"दोस्त",r:"Dost",t:"நண்பர்",e:"Friend",c:"People",l:1},
+{h:"प्यार",r:"Pyaar",t:"அன்பு",e:"Love",c:"Feelings",l:1},
+{h:"माँ",r:"Maa",t:"அம்மா",e:"Mother",c:"Family",l:1},
+{h:"पिता",r:"Pita",t:"அப்பா",e:"Father",c:"Family",l:1},
+{h:"भाई",r:"Bhai",t:"சகோதரன்",e:"Brother",c:"Family",l:1},
+{h:"बहन",r:"Behen",t:"சகோதரி",e:"Sister",c:"Family",l:1},
+{h:"बेटा",r:"Beta",t:"மகன்",e:"Son",c:"Family",l:1},
+{h:"बेटी",r:"Beti",t:"மகள்",e:"Daughter",c:"Family",l:1},
+{h:"परिवार",r:"Parivaar",t:"குடும்பம்",e:"Family",c:"Family",l:1},
+{h:"बच्चा",r:"Bachcha",t:"குழந்தை",e:"Child / Baby",c:"Family",l:1},
+{h:"दादा",r:"Dada",t:"தாத்தா",e:"Grandfather",c:"Family",l:1},
+{h:"दादी",r:"Dadi",t:"பாட்டி",e:"Grandmother",c:"Family",l:1},
+{h:"एक",r:"Ek",t:"ஒன்று",e:"One",c:"Numbers",l:1},
+{h:"दो",r:"Do",t:"இரண்டு",e:"Two",c:"Numbers",l:1},
+{h:"तीन",r:"Teen",t:"மூன்று",e:"Three",c:"Numbers",l:1},
+{h:"चार",r:"Chaar",t:"நான்கு",e:"Four",c:"Numbers",l:1},
+{h:"पाँच",r:"Paanch",t:"ஐந்து",e:"Five",c:"Numbers",l:1},
+{h:"छह",r:"Chhah",t:"ஆறு",e:"Six",c:"Numbers",l:1},
+{h:"सात",r:"Saat",t:"ஏழு",e:"Seven",c:"Numbers",l:1},
+{h:"आठ",r:"Aath",t:"எட்டு",e:"Eight",c:"Numbers",l:1},
+{h:"नौ",r:"Nau",t:"ஒன்பது",e:"Nine",c:"Numbers",l:1},
+{h:"दस",r:"Das",t:"பத்து",e:"Ten",c:"Numbers",l:1},
+{h:"लाल",r:"Laal",t:"சிவப்பு",e:"Red",c:"Colours",l:1},
+{h:"नीला",r:"Neela",t:"நீலம்",e:"Blue",c:"Colours",l:1},
+{h:"हरा",r:"Hara",t:"பச்சை",e:"Green",c:"Colours",l:1},
+{h:"पीला",r:"Peela",t:"மஞ்சள்",e:"Yellow",c:"Colours",l:1},
+{h:"काला",r:"Kaala",t:"கருப்பு",e:"Black",c:"Colours",l:1},
+{h:"सफ़ेद",r:"Safed",t:"வெள்ளை",e:"White",c:"Colours",l:1},
+{h:"गुलाबी",r:"Gulaabi",t:"இளஞ்சிவப்பு",e:"Pink",c:"Colours",l:1},
+{h:"पानी",r:"Paani",t:"தண்ணீர்",e:"Water",c:"Food & Drink",l:1},
+{h:"खाना",r:"Khaana",t:"உணவு",e:"Food",c:"Food & Drink",l:1},
+{h:"चावल",r:"Chaaval",t:"சோறு",e:"Rice (cooked)",c:"Food & Drink",l:1},
+{h:"रोटी",r:"Roti",t:"ரொட்டி",e:"Bread / Roti",c:"Food & Drink",l:1},
+{h:"दूध",r:"Doodh",t:"பால்",e:"Milk",c:"Food & Drink",l:1},
+{h:"चाय",r:"Chaay",t:"தேநீர்",e:"Tea",c:"Food & Drink",l:1},
+{h:"फल",r:"Phal",t:"பழம்",e:"Fruit",c:"Food & Drink",l:1},
+{h:"सब्ज़ी",r:"Sabzi",t:"காய்கறி",e:"Vegetable",c:"Food & Drink",l:1},
+{h:"आँख",r:"Aankh",t:"கண்",e:"Eye",c:"Body",l:1},
+{h:"हाथ",r:"Haath",t:"கை",e:"Hand",c:"Body",l:1},
+{h:"घर",r:"Ghar",t:"வீடு",e:"Home / House",c:"Daily Words",l:1},
+{h:"किताब",r:"Kitaab",t:"புத்தகம்",e:"Book",c:"Daily Words",l:1},
+{h:"पैसा",r:"Paisa",t:"பணம்",e:"Money",c:"Daily Words",l:1},
+{h:"समय",r:"Samay",t:"நேரம்",e:"Time",c:"Time",l:1},
+{h:"आज",r:"Aaj",t:"இன்று",e:"Today",c:"Time",l:1},
+{h:"कल",r:"Kal",t:"நாளை",e:"Tomorrow",c:"Time",l:1},
+{h:"अच्छा",r:"Achchha",t:"நல்லது",e:"Good",c:"Daily Words",l:1},
+{h:"बड़ा",r:"Bada",t:"பெரிய",e:"Big",c:"Daily Words",l:1},
+{h:"छोटा",r:"Chhota",t:"சிறிய",e:"Small",c:"Daily Words",l:1},
+{h:"नया",r:"Naya",t:"புதிய",e:"New",c:"Daily Words",l:1},
+{h:"खुश",r:"Khush",t:"மகிழ்ச்சி",e:"Happy",c:"Feelings",l:1},
+{h:"दुखी",r:"Dukhi",t:"சோகம்",e:"Sad",c:"Feelings",l:1},
+{h:"काम",r:"Kaam",t:"வேலை",e:"Work",c:"Daily Words",l:1},
+{h:"स्कूल",r:"School",t:"பள்ளி",e:"School",c:"Daily Words",l:1},
+/* ---- LEVEL 2 : USEFUL PHRASES (48) ---- */
+{h:"आपका नाम क्या है?",r:"Aapka naam kya hai?",t:"உங்கள் பெயர் என்ன?",e:"What is your name?",c:"Introduction",l:2},
+{h:"मेरा नाम … है",r:"Mera naam … hai",t:"என் பெயர் …",e:"My name is …",c:"Introduction",l:2},
+{h:"आप कैसे हैं?",r:"Aap kaise hain?",t:"நீங்கள் எப்படி இருக்கிறீர்கள்?",e:"How are you?",c:"Introduction",l:2},
+{h:"मैं ठीक हूँ",r:"Main theek hoon",t:"நான் நலமாக இருக்கிறேன்",e:"I am fine",c:"Introduction",l:2},
+{h:"आप कहाँ से हैं?",r:"Aap kahaan se hain?",t:"நீங்கள் எங்கிருந்து வருகிறீர்கள்?",e:"Where are you from?",c:"Introduction",l:2},
+{h:"मुझे समझ नहीं आया",r:"Mujhe samajh nahi aaya",t:"எனக்கு புரியவில்லை",e:"I did not understand",c:"Help & Requests",l:2},
+{h:"कृपया धीरे बोलिए",r:"Kripya dheere boliye",t:"தயவுசெய்து மெதுவாக பேசுங்கள்",e:"Please speak slowly",c:"Help & Requests",l:2},
+{h:"यह कितने का है?",r:"Yeh kitne ka hai?",t:"இது எவ்வளவு?",e:"How much is this?",c:"Shopping",l:2},
+{h:"मुझे यह चाहिए",r:"Mujhe yeh chaahiye",t:"எனக்கு இது வேண்டும்",e:"I want this",c:"Shopping",l:2},
+{h:"मुझे भूख लगी है",r:"Mujhe bhookh lagi hai",t:"எனக்கு பசிக்கிறது",e:"I am hungry",c:"Daily Phrases",l:2},
+{h:"मुझे प्यास लगी है",r:"Mujhe pyaas lagi hai",t:"எனக்கு தாகமாக இருக்கிறது",e:"I am thirsty",c:"Daily Phrases",l:2},
+{h:"मुझे मदद चाहिए",r:"Mujhe madad chaahiye",t:"எனக்கு உதவி வேண்டும்",e:"I need help",c:"Help & Requests",l:2},
+{h:"बधाई हो",r:"Badhaai ho",t:"வாழ்த்துகள்",e:"Congratulations",c:"Greetings",l:2},
+{h:"माफ़ कीजिए",r:"Maaf keejiye",t:"மன்னிக்கவும்",e:"Excuse me / Sorry",c:"Greetings",l:2},
+{h:"कोई बात नहीं",r:"Koi baat nahi",t:"பரவாயில்லை",e:"No problem / It is okay",c:"Greetings",l:2},
+{h:"शुभ प्रभात",r:"Shubh prabhaat",t:"காலை வணக்கம்",e:"Good morning",c:"Greetings",l:2},
+{h:"शुभ रात्रि",r:"Shubh raatri",t:"இரவு வணக்கம்",e:"Good night",c:"Greetings",l:2},
+{h:"फिर मिलेंगे",r:"Phir milenge",t:"மீண்டும் சந்திப்போம்",e:"See you again",c:"Greetings",l:2},
+{h:"आपका स्वागत है",r:"Aapka swaagat hai",t:"உங்களை வரவேற்கிறோம்",e:"You are welcome",c:"Greetings",l:2},
+{h:"मुझे जाना है",r:"Mujhe jaana hai",t:"நான் போக வேண்டும்",e:"I have to go",c:"Daily Phrases",l:2},
+{h:"थोड़ा इंतज़ार कीजिए",r:"Thoda intezaar keejiye",t:"கொஞ்சம் காத்திருங்கள்",e:"Please wait a moment",c:"Help & Requests",l:2},
+{h:"क्या आप हिंदी बोलते हैं?",r:"Kya aap Hindi bolte hain?",t:"நீங்கள் இந்தி பேசுவீர்களா?",e:"Do you speak Hindi?",c:"Learning",l:2},
+{h:"मुझे हिंदी सीखनी है",r:"Mujhe Hindi seekhni hai",t:"நான் இந்தி கற்க விரும்புகிறேன்",e:"I want to learn Hindi",c:"Learning",l:2},
+{h:"आज मौसम अच्छा है",r:"Aaj mausam achchha hai",t:"இன்று வானிலை நன்றாக இருக்கிறது",e:"The weather is nice today",c:"Daily Phrases",l:2},
+{h:"मुझे देर हो रही है",r:"Mujhe der ho rahi hai",t:"எனக்கு தாமதமாகிறது",e:"I am getting late",c:"Daily Phrases",l:2},
+{h:"सावधान रहिए",r:"Saavdhaan rahiye",t:"கவனமாக இருங்கள்",e:"Be careful",c:"Help & Requests",l:2},
+{h:"जल्दबाज़ी मत करो",r:"Jaldbaazi mat karo",t:"அவசரப்படாதீர்கள்",e:"Do not hurry",c:"Daily Phrases",l:2},
+{h:"मुझे नींद आ रही है",r:"Mujhe neend aa rahi hai",t:"எனக்கு தூக்கம் வருகிறது",e:"I am feeling sleepy",c:"Daily Phrases",l:2},
+{h:"यह बहुत अच्छा है",r:"Yeh bahut achchha hai",t:"இது மிகவும் நன்றாக இருக்கிறது",e:"This is very good",c:"Daily Phrases",l:2},
+{h:"मुझे पसंद है",r:"Mujhe pasand hai",t:"எனக்கு பிடிக்கும்",e:"I like it",c:"Feelings",l:2},
+{h:"मुझे पसंद नहीं है",r:"Mujhe pasand nahi hai",t:"எனக்கு பிடிக்கவில்லை",e:"I do not like it",c:"Feelings",l:2},
+{h:"आप बहुत अच्छे हैं",r:"Aap bahut achchhe hain",t:"நீங்கள் மிகவும் நல்லவர்",e:"You are very kind",c:"Feelings",l:2},
+{h:"क्या हुआ?",r:"Kya hua?",t:"என்ன ஆச்சு?",e:"What happened?",c:"Questions",l:2},
+{h:"सब ठीक है",r:"Sab theek hai",t:"எல்லாம் சரியாக இருக்கிறது",e:"Everything is fine",c:"Daily Phrases",l:2},
+{h:"मुझे नहीं पता",r:"Mujhe nahi pata",t:"எனக்கு தெரியாது",e:"I do not know",c:"Questions",l:2},
+{h:"समझ गया",r:"Samajh gaya",t:"புரிந்தது",e:"Understood / Got it",c:"Learning",l:2},
+{h:"बिल्कुल सही",r:"Bilkul sahi",t:"முற்றிலும் சரி",e:"Absolutely correct",c:"Daily Phrases",l:2},
+{h:"कोशिश करो",r:"Koshish karo",t:"முயற்சி செய்யுங்கள்",e:"Keep trying",c:"Motivation",l:2},
+{h:"हार मत मानो",r:"Haar mat maano",t:"விட்டுக்கொடுக்காதீர்கள்",e:"Do not give up",c:"Motivation",l:2},
+{h:"अपना ख्याल रखना",r:"Apna khyaal rakhna",t:"உங்களை கவனித்துக் கொள்ளுங்கள்",e:"Take care of yourself",c:"Greetings",l:2},
+{h:"यात्रा",r:"Yaatra",t:"பயணம்",e:"Journey / Travel",c:"Travel",l:2},
+{h:"बाज़ार",r:"Baazaar",t:"சந்தை",e:"Market",c:"Travel",l:2},
+{h:"अस्पताल",r:"Aspataal",t:"மருத்துவமனை",e:"Hospital",c:"Health",l:2},
+{h:"दवाई",r:"Davaai",t:"மருந்து",e:"Medicine",c:"Health",l:2},
+{h:"मौसम",r:"Mausam",t:"வானிலை",e:"Weather",c:"Daily Words",l:2},
+{h:"ज़रूर",r:"Zaroor",t:"நிச்சயமாக",e:"Definitely / Surely",c:"Daily Words",l:2},
+{h:"शायद",r:"Shaayad",t:"ஒருவேளை",e:"Maybe / Perhaps",c:"Daily Words",l:2},
+{h:"हमेशा",r:"Hamesha",t:"எப்போதும்",e:"Always",c:"Daily Words",l:2},
+/* ---- LEVEL 3 : ADVANCED SENTENCES (36) ---- */
+{h:"मैं हर दिन हिंदी का अभ्यास करता हूँ",r:"Main har din Hindi ka abhyaas karta hoon",t:"நான் தினமும் இந்தி பயிற்சி செய்கிறேன்",e:"I practice Hindi every day",c:"Learning",l:3},
+{h:"सीखने में समय लगता है, लेकिन हार मत मानो",r:"Seekhne mein samay lagta hai, lekin haar mat maano",t:"கற்க நேரம் எடுக்கும், ஆனால் விட்டுவிடாதீர்கள்",e:"Learning takes time, but do not give up",c:"Motivation",l:3},
+{h:"क्या आप मुझे रास्ता बता सकते हैं?",r:"Kya aap mujhe raasta bata sakte hain?",t:"வழியை சொல்ல முடியுமா?",e:"Can you tell me the way?",c:"Travel",l:3},
+{h:"मैं पहली बार यहाँ आया हूँ",r:"Main pehli baar yahaan aaya hoon",t:"நான் முதல் முறையாக இங்கு வந்திருக்கிறேன்",e:"I have come here for the first time",c:"Travel",l:3},
+{h:"आपका परिवार कैसा है?",r:"Aapka parivaar kaisa hai?",t:"உங்கள் குடும்பம் எப்படி இருக்கிறது?",e:"How is your family?",c:"Conversation",l:3},
+{h:"मुझे आपके साथ समय बिताना अच्छा लगता है",r:"Mujhe aapke saath samay bitaana achchha lagta hai",t:"உங்களுடன் நேரம் செலவிட எனக்கு பிடிக்கும்",e:"I like spending time with you",c:"Conversation",l:3},
+{h:"कृपया अपना फ़ोन नंबर दीजिए",r:"Kripya apna phone number deejiye",t:"தயவுசெய்து உங்கள் தொலைபேசி எண்ணை தாருங்கள்",e:"Please give me your phone number",c:"Conversation",l:3},
+{h:"मैं कल आपको फ़ोन करूँगा",r:"Main kal aapko phone karoonga",t:"நான் நாளை உங்களை அழைப்பேன்",e:"I will call you tomorrow",c:"Conversation",l:3},
+{h:"हमें एक-दूसरे का सम्मान करना चाहिए",r:"Hamein ek-doosre ka sammaan karna chaahiye",t:"நாம் ஒருவரையொருவர் மதிக்க வேண்டும்",e:"We should respect each other",c:"Values",l:3},
+{h:"मेहनत हमेशा रंग लाती है",r:"Mehnat hamesha rang laati hai",t:"கடின உழைப்பு எப்போதும் பலன் தரும்",e:"Hard work always pays off",c:"Motivation",l:3},
+{h:"सपने सच हो सकते हैं अगर आप कोशिश करें",r:"Sapne sach ho sakte hain agar aap koshish karein",t:"நீங்கள் முயற்சி செய்தால் கனவுகள் நனவாகும்",e:"Dreams can come true if you try",c:"Motivation",l:3},
+{h:"मुझे अपने लक्ष्य पर ध्यान देना है",r:"Mujhe apne lakshya par dhyaan dena hai",t:"நான் என் இலக்கில் கவனம் செலுத்த வேண்டும்",e:"I need to focus on my goal",c:"Motivation",l:3},
+{h:"समय सबसे कीमती चीज़ है",r:"Samay sabse keemti cheez hai",t:"நேரம் மிகவும் மதிப்புமிக்கது",e:"Time is the most precious thing",c:"Values",l:3},
+{h:"कृपया दरवाज़ा बंद कर दीजिए",r:"Kripya darwaaza band kar deejiye",t:"தயவுசெய்து கதவை மூடுங்கள்",e:"Please close the door",c:"Home",l:3},
+{h:"खाना बहुत स्वादिष्ट है",r:"Khaana bahut swaadisht hai",t:"உணவு மிகவும் சுவையாக இருக்கிறது",e:"The food is very delicious",c:"Food & Drink",l:3},
+{h:"मुझे थोड़ा आराम करना है",r:"Mujhe thoda aaraam karna hai",t:"எனக்கு கொஞ்சம் ஓய்வு தேவை",e:"I need some rest",c:"Health",l:3},
+{h:"हम सप्ताहांत पर साथ में फ़िल्म देख सकते हैं",r:"Hum saptaahaant par saath mein film dekh sakte hain",t:"வார இறுதியில் நாம் சேர்ந்து படம் பார்க்கலாம்",e:"We can watch a movie together on the weekend",c:"Conversation",l:3},
+{h:"आप मेरे लिए बहुत ख़ास हैं",r:"Aap mere liye bahut khaas hain",t:"நீங்கள் எனக்கு மிகவும் சிறப்பானவர்",e:"You are very special to me",c:"Feelings",l:3},
+{h:"मैं हमेशा आपके साथ हूँ",r:"Main hamesha aapke saath hoon",t:"நான் எப்போதும் உங்களுடன் இருப்பேன்",e:"I am always with you",c:"Feelings",l:3},
+{h:"मुझे आप पर पूरा भरोसा है",r:"Mujhe aap par poora bharosa hai",t:"எனக்கு உங்கள் மீது முழு நம்பிக்கை உள்ளது",e:"I fully trust you",c:"Feelings",l:3},
+{h:"बात करके सब ठीक हो सकता है",r:"Baat karke sab theek ho sakta hai",t:"பேசினால் எல்லாம் சரியாகிவிடும்",e:"Everything can be fixed by talking",c:"Values",l:3},
+{h:"ग़लतफ़हमी दूर करना ज़रूरी है",r:"Galatfehmi door karna zaroori hai",t:"தவறான புரிதலை நீக்குவது அவசியம்",e:"It is important to clear misunderstandings",c:"Values",l:3},
+{h:"कृपया मेरी बात ध्यान से सुनिए",r:"Kripya meri baat dhyaan se suniye",t:"தயவுசெய்து நான் சொல்வதை கவனமாக கேளுங்கள்",e:"Please listen to me carefully",c:"Conversation",l:3},
+{h:"मैं अपने भविष्य के लिए मेहनत कर रहा हूँ",r:"Main apne bhavishya ke liye mehnat kar raha hoon",t:"நான் என் எதிர்காலத்திற்காக கடினமாக உழைக்கிறேன்",e:"I am working hard for my future",c:"Motivation",l:3},
+{h:"हर समस्या का कोई न कोई हल होता है",r:"Har samasya ka koi na koi hal hota hai",t:"ஒவ்வொரு பிரச்சனைக்கும் ஒரு தீர்வு உண்டு",e:"Every problem has a solution",c:"Motivation",l:3},
+{h:"हमें सच बोलना चाहिए",r:"Hamein sach bolna chaahiye",t:"நாம் உண்மையை பேச வேண்டும்",e:"We should speak the truth",c:"Values",l:3},
+{h:"आपका दिन शुभ हो",r:"Aapka din shubh ho",t:"உங்கள் நாள் இனிதாக அமையட்டும்",e:"Have a good day",c:"Greetings",l:3},
+{h:"मैं जल्द ही वापस आऊँगा",r:"Main jald hi waapas aaoonga",t:"நான் விரைவில் திரும்பி வருவேன்",e:"I will come back soon",c:"Conversation",l:3},
+{h:"क्या हम कल मिल सकते हैं?",r:"Kya hum kal mil sakte hain?",t:"நாளை நாம் சந்திக்க முடியுமா?",e:"Can we meet tomorrow?",c:"Conversation",l:3},
+{h:"मुझे आपकी बहुत याद आती है",r:"Mujhe aapki bahut yaad aati hai",t:"நான் உங்களை மிகவும் மிஸ் செய்கிறேன்",e:"I miss you a lot",c:"Feelings",l:3},
+{h:"दूरी से प्यार कम नहीं होता",r:"Doori se pyaar kam nahi hota",t:"தூரத்தால் அன்பு குறையாது",e:"Distance does not reduce love",c:"Feelings",l:3},
+{h:"धैर्य रखो, सब अच्छा होगा",r:"Dhairya rakho, sab achchha hoga",t:"பொறுமையாக இருங்கள், எல்லாம் நன்றாகும்",e:"Be patient, everything will be fine",c:"Motivation",l:3},
+{h:"मैं हिंदी में बात करना सीख रहा हूँ",r:"Main Hindi mein baat karna seekh raha hoon",t:"நான் இந்தியில் பேச கற்றுக்கொண்டிருக்கிறேன்",e:"I am learning to speak in Hindi",c:"Learning",l:3},
+{h:"आपकी मदद के लिए बहुत-बहुत धन्यवाद",r:"Aapki madad ke liye bahut-bahut dhanyavaad",t:"உங்கள் உதவிக்கு மிக்க நன்றி",e:"Thank you very much for your help",c:"Greetings",l:3},
+{h:"मुझे गर्व है आप पर",r:"Mujhe garv hai aap par",t:"உங்களை நினைத்து பெருமைப்படுகிறேன்",e:"I am proud of you",c:"Feelings",l:3},
+{h:"चलो, एक नई शुरुआत करते हैं",r:"Chalo, ek nayi shuruaat karte hain",t:"வாருங்கள், புதிதாக தொடங்குவோம்",e:"Come, let us make a fresh start",c:"Motivation",l:3}
+];
+
+/* ============ EXPANDED VOCABULARY ============
+   More words in every section. Phrase & sentence sets are also built from
+   aligned Hindi / Tamil / English tables below, so every generated entry
+   keeps a correct meaning in all three languages (audio included). */
+var EXTRA1 = [
+["सोमवार","Somvaar","திங்கள்","Monday","Time"],["मंगलवार","Mangalvaar","செவ்வாய்","Tuesday","Time"],["बुधवार","Budhvaar","புதன்","Wednesday","Time"],["गुरुवार","Guruvaar","வியாழன்","Thursday","Time"],["शुक्रवार","Shukravaar","வெள்ளி","Friday","Time"],["शनिवार","Shanivaar","சனி","Saturday","Time"],["रविवार","Ravivaar","ஞாயிறு","Sunday","Time"],
+["जनवरी","Janvari","ஜனவரி","January","Time"],["फ़रवरी","Farvari","பிப்ரவரி","February","Time"],["मार्च","Maarch","மார்ச்","March","Time"],["अप्रैल","Aprail","ஏப்ரல்","April","Time"],["मई","Mai","மே","May","Time"],["जून","Joon","ஜூன்","June","Time"],["जुलाई","Julaai","ஜூலை","July","Time"],["अगस्त","Agast","ஆகஸ்ட்","August","Time"],["सितंबर","Sitambar","செப்டம்பர்","September","Time"],["अक्टूबर","Aktoobar","அக்டோபர்","October","Time"],["नवंबर","Navambar","நவம்பர்","November","Time"],["दिसंबर","Disambar","டிசம்பர்","December","Time"],
+["सर्दी","Sardi","குளிர்காலம்","Winter","Weather"],["गर्मी","Garmi","கோடைகாலம்","Summer","Weather"],["बरसात","Barsaat","மழைக்காலம்","Rainy season","Weather"],["बसंत","Basant","வசந்தகாலம்","Spring","Weather"],["धूप","Dhoop","வெயில்","Sunshine","Weather"],["छाया","Chhaaya","நிழல்","Shade","Weather"],["हवा","Hava","காற்று","Wind / Air","Weather"],["बादल","Baadal","மேகம்","Cloud","Weather"],["बिजली","Bijli","மின்னல்","Lightning / Electricity","Weather"],
+["सिर","Sir","தலை","Head","Body"],["बाल","Baal","முடி","Hair","Body"],["माथा","Maatha","நெற்றி","Forehead","Body"],["नाक","Naak","மூக்கு","Nose","Body"],["मुँह","Munh","வாய்","Mouth","Body"],["दाँत","Daant","பல்","Tooth","Body"],["जीभ","Jeebh","நாக்கு","Tongue","Body"],["कान","Kaan","காது","Ear","Body"],["गर्दन","Gardan","கழுத்து","Neck","Body"],["कंधा","Kandha","தோள்","Shoulder","Body"],["छाती","Chhaati","மார்பு","Chest","Body"],["पीठ","Peeth","முதுகு","Back","Body"],["पेट","Pet","வயிறு","Stomach","Body"],["उंगली","Ungli","விரல்","Finger","Body"],["पैर","Pair","கால்","Leg / Foot","Body"],["घुटना","Ghutna","முழங்கால்","Knee","Body"],["खून","Khoon","இரத்தம்","Blood","Body"],["हड्डी","Haddi","எலும்பு","Bone","Body"],["दिल","Dil","இதயம்","Heart","Body"],["दिमाग़","Dimaag","மூளை","Brain","Body"],
+["कुत्ता","Kutta","நாய்","Dog","Animals"],["बिल्ली","Billi","பூனை","Cat","Animals"],["गाय","Gaay","பசு","Cow","Animals"],["भैंस","Bhains","எருமை","Buffalo","Animals"],["घोड़ा","Ghoda","குதிரை","Horse","Animals"],["बकरी","Bakri","ஆடு","Goat","Animals"],["भेड़","Bhed","செம்மறி ஆடு","Sheep","Animals"],["हाथी","Haathi","யானை","Elephant","Animals"],["शेर","Sher","சிங்கம்","Lion","Animals"],["बाघ","Baagh","புலி","Tiger","Animals"],["बंदर","Bandar","குரங்கு","Monkey","Animals"],["खरगोश","Khargosh","முயல்","Rabbit","Animals"],["चूहा","Chooha","எலி","Mouse / Rat","Animals"],["साँप","Saanp","பாம்பு","Snake","Animals"],["मछली","Machhli","மீன்","Fish","Animals"],["पक्षी","Pakshi","பறவை","Bird","Animals"],["मुर्गी","Murgi","கோழி","Hen","Animals"],["बतख","Batakh","வாத்து","Duck","Animals"],["मकड़ी","Makdi","சிலந்தி","Spider","Animals"],["चींटी","Cheenti","எறும்பு","Ant","Animals"],["मधुमक्खी","Madhumakkhi","தேனீ","Honeybee","Animals"],["तितली","Titli","பட்டாம்பூச்சி","Butterfly","Animals"],
+["आम","Aam","மாம்பழம்","Mango","Food & Drink"],["केला","Kela","வாழைப்பழம்","Banana","Food & Drink"],["सेब","Seb","ஆப்பிள்","Apple","Food & Drink"],["संतरा","Santara","ஆரஞ்சு","Orange","Food & Drink"],["अंगूर","Angoor","திராட்சை","Grapes","Food & Drink"],["अनार","Anaar","மாதுளை","Pomegranate","Food & Drink"],["पपीता","Papeeta","பப்பாளி","Papaya","Food & Drink"],["तरबूज़","Tarbooz","தர்பூசணி","Watermelon","Food & Drink"],["नारियल","Naariyal","தேங்காய்","Coconut","Food & Drink"],["नींबू","Neemboo","எலுமிச்சை","Lemon","Food & Drink"],["आलू","Aaloo","உருளைக்கிழங்கு","Potato","Food & Drink"],["प्याज़","Pyaaz","வெங்காயம்","Onion","Food & Drink"],["टमाटर","Tamaatar","தக்காளி","Tomato","Food & Drink"],["गाजर","Gaajar","கேரட்","Carrot","Food & Drink"],["मिर्च","Mirch","மிளகாய்","Chilli","Food & Drink"],["अदरक","Adrak","இஞ்சி","Ginger","Food & Drink"],["लहसुन","Lahsun","பூண்டு","Garlic","Food & Drink"],["नमक","Namak","உப்பு","Salt","Food & Drink"],["चीनी","Cheeni","சர்க்கரை","Sugar","Food & Drink"],["मक्खन","Makkhan","வெண்ணெய்","Butter","Food & Drink"],["पनीर","Paneer","பன்னீர்","Cottage cheese","Food & Drink"],["अंडा","Anda","முட்டை","Egg","Food & Drink"],["रोटी","Roti","ரொட்டி","Roti","Food & Drink"],["दाल","Daal","பருப்பு","Lentils","Food & Drink"],["आटा","Aata","மாவு","Flour","Food & Drink"],["शहद","Shahad","தேன்","Honey","Food & Drink"],["कॉफ़ी","Coffee","காபி","Coffee","Food & Drink"],["जूस","Juice","சாறு","Juice","Food & Drink"],
+["कमीज़","Kameez","சட்டை","Shirt","Clothes"],["पैंट","Paint","கால்சட்டை","Pants","Clothes"],["साड़ी","Saadi","புடவை","Saree","Clothes"],["कुर्ता","Kurta","குர்தா","Kurta","Clothes"],["जूता","Joota","காலணி","Shoe","Clothes"],["चप्पल","Chappal","செருப்பு","Slipper","Clothes"],["टोपी","Topi","தொப்பி","Cap / Hat","Clothes"],["मोज़ा","Moza","காலுறை","Socks","Clothes"],["घड़ी","Ghadi","கடிகாரம்","Watch / Clock","Clothes"],["चश्मा","Chashma","கண்ணாடி","Glasses","Clothes"],["बैग","Bag","பை","Bag","Daily Words"],["छाता","Chhaata","குடை","Umbrella","Daily Words"],
+["दरवाज़ा","Darwaaza","கதவு","Door","Home"],["खिड़की","Khidki","ஜன்னல்","Window","Home"],["कमरा","Kamra","அறை","Room","Home"],["बिस्तर","Bistar","படுக்கை","Bed","Home"],["कुर्सी","Kursi","நாற்காலி","Chair","Home"],["मेज़","Mez","மேசை","Table","Home"],["पंखा","Pankha","மின்விசிறி","Fan","Home"],["बत्ती","Batti","விளக்கு","Light / Lamp","Home"],["चाबी","Chaabi","சாவி","Key","Home"],["ताला","Taala","பூட்டு","Lock","Home"],["रसोई","Rasoi","சமையலறை","Kitchen","Home"],["सीढ़ी","Seedhi","படிக்கட்டு","Stairs","Home"],["छत","Chhat","கூரை","Roof / Terrace","Home"],["दीवार","Deevaar","சுவர்","Wall","Home"],["फ़र्श","Farsh","தரை","Floor","Home"],["साबुन","Saabun","சோப்பு","Soap","Home"],["तौलिया","Tauliya","துண்டு","Towel","Home"],["आईना","Aaina","கண்ணாடி","Mirror","Home"],
+["कार","Car","கார்","Car","Travel"],["बस","Bus","பேருந்து","Bus","Travel"],["रेलगाड़ी","Railgaadi","ரயில்","Train","Travel"],["हवाई जहाज़","Havaai jahaaz","விமானம்","Aeroplane","Travel"],["साइकिल","Cycle","மிதிவண்டி","Bicycle","Travel"],["नाव","Naav","படகு","Boat","Travel"],["सड़क","Sadak","சாலை","Road","Travel"],["पुल","Pul","பாலம்","Bridge","Travel"],["गाँव","Gaanv","கிராமம்","Village","Travel"],["शहर","Sheher","நகரம்","City","Travel"],["देश","Desh","நாடு","Country","Travel"],["दुकान","Dukaan","கடை","Shop","Travel"],["मंदिर","Mandir","கோவில்","Temple","Travel"],["मस्जिद","Masjid","மசூதி","Mosque","Travel"],["चर्च","Church","தேவாலயம்","Church","Travel"],["पार्क","Park","பூங்கா","Park","Travel"],["समुद्र","Samudra","கடல்","Sea","Travel"],["नदी","Nadi","நதி","River","Travel"],["पहाड़","Pahaad","மலை","Mountain","Travel"],["जंगल","Jangal","காடு","Forest","Travel"],["खेत","Khet","வயல்","Farm / Field","Travel"],["पेड़","Ped","மரம்","Tree","Nature"],["फूल","Phool","பூ","Flower","Nature"],["पत्ता","Patta","இலை","Leaf","Nature"],["घास","Ghaas","புல்","Grass","Nature"],["मिट्टी","Mitti","மண்","Soil","Nature"],["पत्थर","Patthar","கல்","Stone","Nature"],["आग","Aag","தீ","Fire","Nature"],["धरती","Dharti","பூமி","Earth","Nature"],["आसमान","Aasmaan","வானம்","Sky","Nature"],
+["शिक्षक","Shikshak","ஆசிரியர்","Teacher","People"],["डॉक्टर","Doctor","மருத்துவர்","Doctor","People"],["किसान","Kisaan","விவசாயி","Farmer","People"],["सिपाही","Sipaahi","காவலர்","Policeman","People"],["दुकानदार","Dukaandaar","கடைக்காரர்","Shopkeeper","People"],["रसोइया","Rasoiya","சமையல்காரர்","Cook","People"],["ड्राइवर","Driver","ஓட்டுநர்","Driver","People"],["मज़दूर","Mazdoor","தொழிலாளி","Labourer","People"],["नेता","Neta","தலைவர்","Leader","People"],["राजा","Raaja","ராஜா","King","People"],["रानी","Raani","ராணி","Queen","People"],["मेहमान","Mehmaan","விருந்தினர்","Guest","People"],["पड़ोसी","Padosi","அண்டை வீட்டார்","Neighbour","People"],["बुज़ुर्ग","Buzurg","முதியவர்","Elder","People"],["जवान","Javaan","இளைஞர்","Young person","People"],
+["चाचा","Chaacha","சித்தப்பா","Uncle (father's younger brother)","Family"],["ताऊ","Taau","பெரியப்பா","Uncle (father's elder brother)","Family"],["मामा","Maama","மாமா","Uncle (mother's brother)","Family"],["मौसी","Mausi","சித்தி","Aunt (mother's sister)","Family"],["बुआ","Bua","அத்தை","Aunt (father's sister)","Family"],["नाना","Naana","தாத்தா","Grandfather (mother's father)","Family"],["नानी","Naani","பாட்டி","Grandmother (mother's mother)","Family"],["पति","Pati","கணவன்","Husband","Family"],["पत्नी","Patni","மனைவி","Wife","Family"],["पोता","Pota","பேரன்","Grandson","Family"],["पोती","Poti","பேத்தி","Granddaughter","Family"],["भतीजा","Bhateeja","மருமகன்","Nephew","Family"],["भतीजी","Bhateeji","மருமகள்","Niece","Family"],["शादी","Shaadi","திருமணம்","Marriage / Wedding","Family"],
+["ख़ुशी","Khushi","மகிழ்ச்சி","Happiness","Feelings"],["ग़ुस्सा","Gussa","கோபம்","Anger","Feelings"],["डर","Dar","பயம்","Fear","Feelings"],["थकान","Thakaan","சோர்வு","Tiredness","Feelings"],["भूख","Bhookh","பசி","Hunger","Feelings"],["प्यास","Pyaas","தாகம்","Thirst","Feelings"],["नींद","Neend","தூக்கம்","Sleep","Feelings"],["दर्द","Dard","வலி","Pain","Feelings"],["हँसी","Hansi","சிரிப்பு","Laughter","Feelings"],["आँसू","Aansoo","கண்ணீர்","Tears","Feelings"],["उम्मीद","Ummeed","நம்பிக்கை","Hope","Feelings"],["भरोसा","Bharosa","நம்பிக்கை","Trust","Feelings"],["शांति","Shaanti","அமைதி","Peace","Feelings"],["सपना","Sapna","கனவு","Dream","Feelings"],["याद","Yaad","நினைவு","Memory","Feelings"],
+["तेज़","Tez","வேகமான","Fast","Adjectives"],["धीमा","Dheema","மெதுவான","Slow","Adjectives"],["लंबा","Lamba","நீளமான","Long / Tall","Adjectives"],["मोटा","Mota","தடிமனான","Fat / Thick","Adjectives"],["पतला","Patla","மெல்லிய","Thin","Adjectives"],["भारी","Bhaari","கனமான","Heavy","Adjectives"],["हल्का","Halka","இலகுவான","Light (weight)","Adjectives"],["मज़बूत","Mazboot","வலிமையான","Strong","Adjectives"],["कमज़ोर","Kamzor","பலவீனமான","Weak","Adjectives"],["आसान","Aasaan","எளிதான","Easy","Adjectives"],["मुश्किल","Mushkil","கடினமான","Difficult","Adjectives"],["महँगा","Mehenga","விலை உயர்ந்த","Expensive","Adjectives"],["सस्ता","Sasta","மலிவான","Cheap","Adjectives"],["साफ़","Saaf","சுத்தமான","Clean","Adjectives"],["गंदा","Ganda","அழுக்கான","Dirty","Adjectives"],["गीला","Geela","ஈரமான","Wet","Adjectives"],["सूखा","Sookha","உலர்ந்த","Dry","Adjectives"],["मीठा","Meetha","இனிப்பான","Sweet","Adjectives"],["खट्टा","Khatta","புளிப்பான","Sour","Adjectives"],["कड़वा","Kadva","கசப்பான","Bitter","Adjectives"],["नमकीन","Namkeen","உப்பான","Salty","Adjectives"],["तीखा","Teekha","காரமான","Spicy / Hot","Adjectives"],["सुंदर","Sundar","அழகான","Beautiful","Adjectives"],["अमीर","Ameer","பணக்காரர்","Rich","Adjectives"],["ग़रीब","Gareeb","ஏழை","Poor","Adjectives"],["सही","Sahi","சரியான","Correct","Adjectives"],["ग़लत","Galat","தவறான","Wrong","Adjectives"],["सच","Sach","உண்மை","Truth","Daily Words"],["झूठ","Jhooth","பொய்","Lie","Daily Words"],
+["सौ","Sau","நூறு","Hundred","Numbers"],["हज़ार","Hazaar","ஆயிரம்","Thousand","Numbers"],["लाख","Laakh","லட்சம்","One lakh (100,000)","Numbers"],["शून्य","Shoonya","பூஜ்ஜியம்","Zero","Numbers"],["पहला","Pehla","முதல்","First","Numbers"],["दूसरा","Doosra","இரண்டாவது","Second","Numbers"],["तीसरा","Teesra","மூன்றாவது","Third","Numbers"],["आधा","Aadha","பாதி","Half","Numbers"],["पूरा","Poora","முழு","Full / Complete","Numbers"],["ज़्यादा","Zyaada","அதிகம்","More","Numbers"],["कम","Kam","குறைவு","Less","Numbers"],["सब","Sab","எல்லாம்","All","Numbers"],["कुछ","Kuchh","கொஞ்சம்","Some","Numbers"],["बहुत","Bahut","மிகவும்","Very / A lot","Numbers"],
+["अंदर","Andar","உள்ளே","Inside","Position"],["बाहर","Baahar","வெளியே","Outside","Position"],["ऊपर","Oopar","மேலே","Above / Up","Position"],["नीचे","Neeche","கீழே","Below / Down","Position"],["आगे","Aage","முன்னால்","Ahead / In front","Position"],["पीछे","Peechhe","பின்னால்","Behind","Position"],["पास","Paas","அருகில்","Near","Position"],["दूर","Door","தூரத்தில்","Far","Position"],["बीच","Beech","நடுவில்","Middle","Position"],["बाएँ","Baayein","இடது","Left","Position"],["दाएँ","Daayein","வலது","Right","Position"],["यहाँ","Yahaan","இங்கே","Here","Position"],["वहाँ","Vahaan","அங்கே","There","Position"],
+["अब","Ab","இப்போது","Now","Time"],["तब","Tab","அப்போது","Then","Time"],["आजकल","Aajkal","இப்போதெல்லாம்","Nowadays","Time"],["रोज़","Roz","தினமும்","Every day","Time"],["कभी","Kabhi","எப்போதாவது","Sometimes / Ever","Time"],["अक्सर","Aksar","அடிக்கடி","Often","Time"],["जल्दी","Jaldi","விரைவில்","Soon / Quickly","Time"],["देर","Der","தாமதம்","Late / Delay","Time"],["सुबह-सवेरे","Subah-savere","அதிகாலை","Early morning","Time"],["शाम","Shaam","மாலை","Evening","Time"],["दोपहर","Dopahar","மதியம்","Afternoon","Time"],["आधी रात","Aadhi raat","நள்ளிரவு","Midnight","Time"],["हफ़्ता","Hafta","வாரம்","Week","Time"],["महीना","Maheena","மாதம்","Month","Time"],["साल","Saal","ஆண்டு","Year","Time"],["जन्मदिन","Janmdin","பிறந்தநாள்","Birthday","Time"]
+];
+EXTRA1.forEach(function(a){
+  if(!WORDS.some(function(w){ return w.h===a[0] && w.l===1; }))
+    WORDS.push({h:a[0], r:a[1], t:a[2], e:a[3], c:a[4], l:1});
+});
+/* ---- Phrase & sentence builders (aligned tables = correct in all 3 languages) ---- */
+var THINGS = [
+["पानी","Paani","தண்ணீர்","water"],["खाना","Khaana","உணவு","food"],["चाय","Chaay","தேநீர்","tea"],["दूध","Doodh","பால்","milk"],["किताब","Kitaab","புத்தகம்","a book"],["पैसा","Paisa","பணம்","money"],["समय","Samay","நேரம்","time"],["मदद","Madad","உதவி","help"],["आराम","Aaraam","ஓய்வு","rest"],["दवाई","Davaai","மருந்து","medicine"],["टिकट","Ticket","டிக்கெட்","a ticket"],["फ़ोन","Phone","தொலைபேசி","a phone"],["कपड़े","Kapde","ஆடைகள்","clothes"],["जूते","Joote","காலணிகள்","shoes"],["चाबी","Chaabi","சாவி","the key"],["बैग","Bag","பை","a bag"],["घड़ी","Ghadi","கடிகாரம்","a watch"],["चश्मा","Chashma","கண்ணாடி","glasses"],["छाता","Chhaata","குடை","an umbrella"],["नाश्ता","Naashta","காலை உணவு","breakfast"],["फल","Phal","பழங்கள்","fruits"],["सब्ज़ी","Sabzi","காய்கறிகள்","vegetables"],["नमक","Namak","உப்பு","salt"],["चीनी","Cheeni","சர்க்கரை","sugar"],["रोटी","Roti","ரொட்டி","roti"],["चावल","Chaaval","சோறு","rice"],["दाल","Daal","பருப்பு","dal"],["दही","Dahi","தயிர்","curd"],["अंडा","Anda","முட்டை","an egg"],["केला","Kela","வாழைப்பழம்","a banana"],["आम","Aam","மாம்பழம்","a mango"],["सेब","Seb","ஆப்பிள்","an apple"],["दूध","Doodh","பால்","milk"]
+];
+var PFRAMES = [
+["मुझे थोड़ा {h} दीजिए","Mujhe thoda {r} deejiye","எனக்கு கொஞ்சம் {t} கொடுங்கள்","Please give me some {e}","Daily Phrases"],
+["{h} कहाँ मिलेगा?","{R} kahaan milega?","{t} எங்கே கிடைக்கும்?","Where can I get {e}?","Questions"],
+["मुझे {h} ख़रीदना है","Mujhe {r} khareedna hai","நான் {t} வாங்க விரும்புகிறேன்","I want to buy {e}","Shopping"],
+["क्या {h} है?","Kya {r} hai?","{t} இருக்கிறதா?","Is there any {e}?","Questions"],
+["मुझे {h} ला दीजिए","Mujhe {r} laa deejiye","எனக்கு {t} கொண்டு வாருங்கள்","Please bring me {e}","Help & Requests"]
+];
+PFRAMES.forEach(function(f){
+  THINGS.forEach(function(x){
+    var h=f[0].replace("{h}",x[0]);
+    var r=f[1].replace("{r}",x[1].toLowerCase()).replace("{R}",x[1]);
+    var t=f[2].replace("{t}",x[2]);
+    var e=f[3].replace("{e}",x[3]);
+    WORDS.push({h:h, r:r, t:t, e:e, c:f[4], l:2});
+  });
+});
+var SFRAMES = [
+["मुझे {h} चाहिए","Mujhe {r} chaahiye","எனக்கு {t} வேண்டும்","I need {e}","Daily Sentences"],
+["मुझे {h} नहीं चाहिए","Mujhe {r} nahi chaahiye","எனக்கு {t} வேண்டாம்","I do not need {e}","Daily Sentences"],
+["मुझे {h} पसंद है","Mujhe {r} pasand hai","எனக்கு {t} பிடிக்கும்","I like {e}","Daily Sentences"],
+["मुझे {h} बहुत पसंद है","Mujhe {r} bahut pasand hai","எனக்கு {t} மிகவும் பிடிக்கும்","I like {e} very much","Daily Sentences"],
+["मेरे पास {h} है","Mere paas {r} hai","என்னிடம் {t} இருக்கிறது","I have {e}","Daily Sentences"],
+["क्या आपके पास {h} है?","Kya aapke paas {r} hai?","உங்களிடம் {t} இருக்கிறதா?","Do you have {e}?","Daily Sentences"]
+];
+SFRAMES.forEach(function(f){
+  THINGS.forEach(function(x){
+    WORDS.push({h:f[0].replace("{h}",x[0]), r:f[1].replace("{r}",x[1].toLowerCase()), t:f[2].replace("{t}",x[2]), e:f[3].replace("{e}",x[3]), c:f[4], l:3});
+  });
+});
+var PLACES = [
+["बाज़ार","Baazaar","சந்தைக்கு","சந்தையிலிருந்து","the market"],["स्कूल","School","பள்ளிக்கு","பள்ளியிலிருந்து","school"],["अस्पताल","Aspataal","மருத்துவமனைக்கு","மருத்துவமனையிலிருந்து","the hospital"],["घर","Ghar","வீட்டிற்கு","வீட்டிலிருந்து","home"],["स्टेशन","Station","நிலையத்திற்கு","நிலையத்திலிருந்து","the station"],["दुकान","Dukaan","கடைக்கு","கடையிலிருந்து","the shop"],["पार्क","Park","பூங்காவிற்கு","பூங்காவிலிருந்து","the park"],["मंदिर","Mandir","கோவிலுக்கு","கோவிலிலிருந்து","the temple"],["होटल","Hotel","ஹோட்டலுக்கு","ஹோட்டலிலிருந்து","the hotel"],["दफ़्तर","Daftar","அலுவலகத்திற்கு","அலுவலகத்திலிருந்து","the office"],["गाँव","Gaanv","கிராமத்திற்கு","கிராமத்திலிருந்து","the village"],["शहर","Sheher","நகரத்திற்கு","நகரத்திலிருந்து","the city"]
+];
+var PLFRAMES = [
+["मुझे {h} जाना है","Mujhe {r} jaana hai","நான் {t} போக வேண்டும்","I have to go to {e}"],
+["मैं {h} जा रहा हूँ","Main {r} jaa raha hoon","நான் {t} போகிறேன்","I am going to {e}"],
+["क्या आप {h} गए थे?","Kya aap {r} gaye the?","நீங்கள் {t} போனீர்களா?","Did you go to {e}?"]
+];
+PLFRAMES.forEach(function(f){
+  PLACES.forEach(function(x){
+    WORDS.push({h:f[0].replace("{h}",x[0]), r:f[1].replace("{r}",x[1].toLowerCase()), t:f[2].replace("{t}",x[2]), e:f[3].replace("{e}",x[4]), c:"Travel", l:3});
+  });
+});
+PLACES.forEach(function(x){
+  WORDS.push({h:"मैं "+x[0]+" से आ रहा हूँ", r:"Main "+x[1].toLowerCase()+" se aa raha hoon", t:"நான் "+x[3]+" வருகிறேன்", e:"I am coming from "+x[4], c:"Travel", l:3});
+});
+
+/* ============ MORE VOCABULARY (same aligned-table method) ============
+   Numbers 11–100 as single words, a second table of everyday things run
+   through every phrase/sentence frame, and extra frames run over all
+   things — so the counts grow while every entry stays correct in all
+   three languages. */
+var EXTRA_NUM = [
+["ग्यारह","Gyaarah","பதினொன்று","Eleven"],["बारह","Baarah","பன்னிரண்டு","Twelve"],["तेरह","Terah","பதின்மூன்று","Thirteen"],["चौदह","Chaudah","பதினான்கு","Fourteen"],["पंद्रह","Pandrah","பதினைந்து","Fifteen"],["सोलह","Solah","பதினாறு","Sixteen"],["सत्रह","Satrah","பதினேழு","Seventeen"],["अठारह","Athaarah","பதினெட்டு","Eighteen"],["उन्नीस","Unnees","பத்தொன்பது","Nineteen"],["बीस","Bees","இருபது","Twenty"],["तीस","Tees","முப்பது","Thirty"],["चालीस","Chaalees","நாற்பது","Forty"],["पचास","Pachaas","ஐம்பது","Fifty"],["साठ","Saath","அறுபது","Sixty"],["सत्तर","Sattar","எழுபது","Seventy"],["अस्सी","Assi","எண்பது","Eighty"],["नब्बे","Nabbe","தொண்ணூறு","Ninety"]
+];
+EXTRA_NUM.forEach(function(a){
+  if(!WORDS.some(function(w){ return w.h===a[0] && w.l===1; }))
+    WORDS.push({h:a[0], r:a[1], t:a[2], e:a[3], c:"Numbers", l:1});
+});
+var THINGS2 = [
+["कलम","Kalam","பேனா","a pen"],["काग़ज़","Kaagaz","காகிதம்","paper"],["कुर्सी","Kursi","நாற்காலி","a chair"],["मेज़","Mez","மேசை","a table"],["साबुन","Saabun","சோப்பு","soap"],["तौलिया","Tauliya","துண்டு","a towel"],["बिस्तर","Bistar","படுக்கை","a bed"],["नक्शा","Naksha","வரைபடம்","a map"],["तस्वीर","Tasveer","படம்","a picture"],["पत्र","Patra","கடிதம்","a letter"],["तेल","Tel","எண்ணெய்","oil"],["चम्मच","Chammach","கரண்டி","a spoon"],["कटोरी","Katori","கிண்ணம்","a bowl"],["गिलास","Gilaas","கிளாஸ்","a glass"],["थाली","Thaali","தட்டு","a plate"],["मोमबत्ती","Mombatti","மெழுகுவர்த்தி","a candle"],["कंघी","Kanghi","சீப்பு","a comb"],["सुई","Sui","ஊசி","a needle"],["धागा","Dhaaga","நூல்","thread"],["कैंची","Kainchi","கத்தரிக்கோல்","scissors"],["माचिस","Maachis","தீப்பெட்டி","matches"],["बैटरी","Battery","பேட்டரி","a battery"],["चार्जर","Charger","சார்ஜர்","a charger"],["लैपटॉप","Laptop","மடிக்கணினி","a laptop"],["कंप्यूटर","Computer","கணினி","a computer"],["मोबाइल","Mobile","கைப்பேசி","a mobile phone"],["रुमाल","Rumaal","கைக்குட்டை","a handkerchief"],["बटुआ","Batua","பணப்பை","a wallet"],["गेंद","Gend","பந்து","a ball"],["खिलौना","Khilauna","பொம்மை","a toy"],["फूल","Phool","பூ","a flower"],["घंटी","Ghanti","மணி","a bell"]
+];
+PFRAMES.forEach(function(f){
+  THINGS2.forEach(function(x){
+    WORDS.push({h:f[0].replace("{h}",x[0]), r:f[1].replace("{r}",x[1].toLowerCase()).replace("{R}",x[1]), t:f[2].replace("{t}",x[2]), e:f[3].replace("{e}",x[3]), c:f[4], l:2});
+  });
+});
+SFRAMES.forEach(function(f){
+  THINGS2.forEach(function(x){
+    WORDS.push({h:f[0].replace("{h}",x[0]), r:f[1].replace("{r}",x[1].toLowerCase()), t:f[2].replace("{t}",x[2]), e:f[3].replace("{e}",x[3]), c:f[4], l:3});
+  });
+});
+var PFRAMES2 = [
+["मुझे {h} दीजिए","Mujhe {r} deejiye","எனக்கு {t} கொடுங்கள்","Please give me {e}","Daily Phrases"],
+["क्या यह {h} है?","Kya yeh {r} hai?","இது {t} தானா?","Is this {e}?","Questions"],
+["यह {h} है","Yeh {r} hai","இது {t}","This is {e}","Daily Phrases"]
+];
+var SFRAMES2 = [
+["क्या आप मुझे {h} दे सकते हैं?","Kya aap mujhe {r} de sakte hain?","எனக்கு {t} தர முடியுமா?","Can you give me {e}?","Daily Sentences"],
+["मुझे {h} की ज़रूरत है","Mujhe {r} ki zaroorat hai","எனக்கு {t} தேவைப்படுகிறது","I really need {e}","Daily Sentences"]
+];
+var ALLTHINGS = THINGS.concat(THINGS2);
+PFRAMES2.forEach(function(f){
+  ALLTHINGS.forEach(function(x){
+    WORDS.push({h:f[0].replace("{h}",x[0]), r:f[1].replace("{r}",x[1].toLowerCase()).replace("{R}",x[1]), t:f[2].replace("{t}",x[2]), e:f[3].replace("{e}",x[3]), c:f[4], l:2});
+  });
+});
+SFRAMES2.forEach(function(f){
+  ALLTHINGS.forEach(function(x){
+    WORDS.push({h:f[0].replace("{h}",x[0]), r:f[1].replace("{r}",x[1].toLowerCase()), t:f[2].replace("{t}",x[2]), e:f[3].replace("{e}",x[3]), c:f[4], l:3});
+  });
+});
+/* ---- Restored entries: 8 new phrases + 8 new sentences added after the
+   duplicate cleanup, so the sections read 568 phrases / 604 sentences.
+   Each is hand-checked in all three languages and unique in its level. ---- */
+var EXTRA_PHRASES = [
+{h:"कृपया फिर से कहिए",r:"Kripya phir se kahiye",t:"தயவுசெய்து மீண்டும் சொல்லுங்கள்",e:"Please say it again",c:"Help & Requests",l:2},
+{h:"आप कहाँ रहते हैं?",r:"Aap kahaan rehte hain?",t:"நீங்கள் எங்கே வசிக்கிறீர்கள்?",e:"Where do you live?",c:"Introduction",l:2},
+{h:"क्या समय हुआ है?",r:"Kya samay hua hai?",t:"இப்போது என்ன நேரம்?",e:"What time is it?",c:"Questions",l:2},
+{h:"मुझे ठंड लग रही है",r:"Mujhe thand lag rahi hai",t:"எனக்கு குளிராக இருக்கிறது",e:"I am feeling cold",c:"Daily Phrases",l:2},
+{h:"मुझे गर्मी लग रही है",r:"Mujhe garmi lag rahi hai",t:"எனக்கு வெப்பமாக இருக்கிறது",e:"I am feeling hot",c:"Daily Phrases",l:2},
+{h:"कल मिलते हैं",r:"Kal milte hain",t:"நாளை சந்திப்போம்",e:"See you tomorrow",c:"Greetings",l:2},
+{h:"बहुत बढ़िया",r:"Bahut badhiya",t:"மிகவும் அருமை",e:"Very nice / Excellent",c:"Daily Phrases",l:2},
+{h:"आज का दिन कैसा रहा?",r:"Aaj ka din kaisa raha?",t:"இன்றைய நாள் எப்படி இருந்தது?",e:"How was your day?",c:"Daily Phrases",l:2}
+];
+var EXTRA_SENTENCES = [
+{h:"मैं हर सुबह जल्दी उठता हूँ",r:"Main har subah jaldi uthta hoon",t:"நான் தினமும் காலையில் சீக்கிரம் எழுந்திருக்கிறேன்",e:"I wake up early every morning",c:"Daily Sentences",l:3},
+{h:"मुझे रोज़ व्यायाम करना पसंद है",r:"Mujhe roz vyaayaam karna pasand hai",t:"எனக்கு தினமும் உடற்பயிற்சி செய்வது பிடிக்கும்",e:"I like to exercise every day",c:"Daily Sentences",l:3},
+{h:"क्या आप मुझे स्टेशन तक छोड़ सकते हैं?",r:"Kya aap mujhe station tak chhod sakte hain?",t:"என்னை நிலையம் வரை கொண்டு விட முடியுமா?",e:"Can you drop me at the station?",c:"Travel",l:3},
+{h:"मेरा घर यहाँ से बहुत दूर है",r:"Mera ghar yahaan se bahut door hai",t:"என் வீடு இங்கிருந்து மிகவும் தூரத்தில் உள்ளது",e:"My house is very far from here",c:"Daily Sentences",l:3},
+{h:"मुझे अपने परिवार से बहुत प्यार है",r:"Mujhe apne parivaar se bahut pyaar hai",t:"எனக்கு என் குடும்பத்தின் மீது மிகுந்த அன்பு உள்ளது",e:"I love my family very much",c:"Feelings",l:3},
+{h:"कृपया खिड़की खोल दीजिए, बहुत गर्मी है",r:"Kripya khidki khol deejiye, bahut garmi hai",t:"தயவுசெய்து ஜன்னலைத் திறங்கள், மிகவும் வெப்பமாக இருக்கிறது",e:"Please open the window, it is very hot",c:"Home",l:3},
+{h:"मैं अगले महीने एक नई नौकरी शुरू करूँगा",r:"Main agle maheene ek nayi naukri shuru karoonga",t:"நான் அடுத்த மாதம் ஒரு புதிய வேலையைத் தொடங்குவேன்",e:"I will start a new job next month",c:"Daily Sentences",l:3},
+{h:"हमें रोज़ कम से कम आठ गिलास पानी पीना चाहिए",r:"Hamein roz kam se kam aath gilaas paani peena chaahiye",t:"நாம் தினமும் குறைந்தது எட்டு கிளாஸ் தண்ணீர் குடிக்க வேண்டும்",e:"We should drink at least eight glasses of water every day",c:"Health",l:3}
+];
+EXTRA_PHRASES.concat(EXTRA_SENTENCES).forEach(function(w){
+  if(!WORDS.some(function(x){ return x.l===w.l && x.h===w.h && x.e===w.e; }))
+    WORDS.push(w);
+});
+/* Remove exact duplicates: overlapping frame tables generate a few entries
+   twice (same level + same Hindi + same English = the same card shown twice
+   in one section). Keep the first copy of each. */
+WORDS = (function(){
+  var seen = {}, out = [];
+  WORDS.forEach(function(w){
+    var k = w.l + "|" + w.h + "|" + w.e;
+    if(seen[k]) return;
+    seen[k] = true; out.push(w);
+  });
+  return out;
+})();
+
+/* ============ LANGUAGES ============ */
+var LANGS = {
+  en:{name:"English", field:"e", code:"en-IN", chip:"ENG", cls:""},
+  hi:{name:"Hindi", field:"h", code:"hi-IN", chip:"HINDI", cls:"dev"},
+  ta:{name:"Tamil", field:"t", code:"ta-IN", chip:"TAMIL", cls:"tam"}
+};
+var STRINGS = {
+  en:{ badge:"Hindi • தமிழ் • English — with audio",
+    welcome:'Welcome To Language <span class="hl">learning platform</span>',
+    sub:"Pick your language, then the language you want to learn. Every word comes with meaning and clear, slow audio.",
+    chooseDefault:"Choose your default lang", chooseLearn:"Which lang u want to learn",
+    defaultNote:"This will be the app's default language.", learnNote:"You will learn this language, word by word.",
+    start:"Start Learning", languages:"Languages", back:"Back",
+    searchPh:"Type any word — Hindi, Tamil or English…",
+    transTitle:"Translation", translating:"Translating…",
+    transError:"The translation could not load. Check your internet connection and try again.",
+    related:"Related words in the app", listSearchPh:"Search in this section…",
+    learnBasic:"Learn Basic", nextLevel:"Next Level",
+    basicDesc:"Basic learning of chosen language (with Audio)",
+    phrasesDesc:"Useful everyday phrases (with Audio)",
+    sentencesDesc:"Full sentences for real conversation (with Audio)",
+    words:"words", phrases:"phrases", sentences:"sentences",
+    results:"Search results", noResults:"No words found. Try a different search.",
+    showing:"Showing", of:"of", learntWord:"learnt",
+    markLearnt:"Mark as Learned", isLearnt:"Learned",
+    learned:"Learned", learnedDesc:"Words you marked as learned (with Audio)",
+    learnedEmpty:"Nothing here yet. Open any section and tap “Mark as Learned” on a word — it will move here.",
+    unlearn:"Move back to section",
+    repeat:"Repeat ×3", slow:"Slow", prev:"Previous", next:"Next", page:"Page",
+    lvl1:"Level 1 · Basic", lvl2:"Level 2 · Phrase", lvl3:"Level 3 · Sentence",
+    footer:"Audio uses your phone or browser's built-in voice. Single words play slowly, twice, so every sound is clear. If a voice for a language is not available on your device, the browser will use its closest voice instead.",
+    slowToast:"Playing slowly — listen, it will play twice",
+    repToast:"Listen and say it along — repeating 3 times, slowly first",
+    noAudio:"Audio is not supported on this device" },
+  hi:{ badge:"हिन्दी • தமிழ் • English — ऑडियो के साथ",
+    welcome:'भाषा सीखने के <span class="hl">प्लेटफ़ॉर्म में स्वागत है</span>',
+    sub:"अपनी भाषा चुनें, फिर वह भाषा चुनें जो आप सीखना चाहते हैं। हर शब्द के साथ अर्थ और साफ़, धीमा ऑडियो मिलेगा।",
+    chooseDefault:"अपनी डिफ़ॉल्ट भाषा चुनें", chooseLearn:"आप कौन सी भाषा सीखना चाहते हैं",
+    defaultNote:"यह ऐप की डिफ़ॉल्ट भाषा होगी।", learnNote:"आप यह भाषा शब्द-दर-शब्द सीखेंगे।",
+    start:"सीखना शुरू करें", languages:"भाषाएँ", back:"वापस",
+    searchPh:"कोई भी शब्द लिखें — हिन्दी, तमिल या अंग्रेज़ी…",
+    transTitle:"अनुवाद", translating:"अनुवाद हो रहा है…",
+    transError:"अनुवाद लोड नहीं हो सका। अपना इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।",
+    related:"ऐप में मिलते-जुलते शब्द", listSearchPh:"इस सेक्शन में खोजें…",
+    learnBasic:"बेसिक सीखें", nextLevel:"अगला लेवल",
+    basicDesc:"चुनी हुई भाषा की बेसिक सीख (ऑडियो के साथ)",
+    phrasesDesc:"रोज़ काम आने वाले वाक्यांश (ऑडियो के साथ)",
+    sentencesDesc:"असली बातचीत के पूरे वाक्य (ऑडियो के साथ)",
+    words:"शब्द", phrases:"वाक्यांश", sentences:"वाक्य",
+    results:"खोज परिणाम", noResults:"कोई शब्द नहीं मिला। कुछ और खोजकर देखें।",
+    showing:"दिखाए जा रहे", of:"/", learntWord:"सीखे",
+    markLearnt:"सीख लिया — मार्क करें", isLearnt:"सीख लिया",
+    learned:"सीखे हुए शब्द", learnedDesc:"जो शब्द आपने सीख लिए हैं (ऑडियो के साथ)",
+    learnedEmpty:"अभी यहाँ कुछ नहीं है। किसी भी सेक्शन में जाकर किसी शब्द पर “सीख लिया — मार्क करें” दबाएँ — वह यहाँ आ जाएगा।",
+    unlearn:"वापस सेक्शन में भेजें",
+    repeat:"दोहराएँ ×3", slow:"धीमा", prev:"पिछला", next:"अगला", page:"पेज",
+    lvl1:"लेवल 1 · बेसिक", lvl2:"लेवल 2 · वाक्यांश", lvl3:"लेवल 3 · वाक्य",
+    footer:"ऑडियो आपके फ़ोन या ब्राउज़र की बिल्ट-इन आवाज़ का उपयोग करता है। अकेले शब्द धीरे-धीरे, दो बार बजते हैं ताकि हर आवाज़ साफ़ सुनाई दे।",
+    slowToast:"धीरे बज रहा है — सुनिए, यह दो बार बजेगा",
+    repToast:"सुनिए और साथ बोलिए — 3 बार दोहराया जाएगा, पहले धीरे",
+    noAudio:"इस डिवाइस पर ऑडियो समर्थित नहीं है" },
+  ta:{ badge:"Hindi • தமிழ் • English — ஆடியோவுடன்",
+    welcome:'மொழி கற்றல் <span class="hl">தளத்திற்கு வரவேற்கிறோம்</span>',
+    sub:"உங்கள் மொழியைத் தேர்ந்தெடுங்கள், பிறகு நீங்கள் கற்க விரும்பும் மொழியைத் தேர்ந்தெடுங்கள். ஒவ்வொரு வார்த்தைக்கும் பொருளும் தெளிவான, மெதுவான ஆடியோவும் உண்டு.",
+    chooseDefault:"உங்கள் இயல்புநிலை மொழியைத் தேர்ந்தெடுங்கள்", chooseLearn:"நீங்கள் எந்த மொழியைக் கற்க விரும்புகிறீர்கள்",
+    defaultNote:"இது செயலியின் இயல்புநிலை மொழியாக இருக்கும்.", learnNote:"இந்த மொழியை வார்த்தை வார்த்தையாகக் கற்பீர்கள்.",
+    start:"கற்கத் தொடங்குங்கள்", languages:"மொழிகள்", back:"பின்செல்",
+    searchPh:"எந்த வார்த்தையையும் எழுதுங்கள் — இந்தி, தமிழ் அல்லது ஆங்கிலம்…",
+    transTitle:"மொழிபெயர்ப்பு", translating:"மொழிபெயர்க்கப்படுகிறது…",
+    transError:"மொழிபெயர்ப்பை ஏற்ற முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.",
+    related:"செயலியில் தொடர்புடைய வார்த்தைகள்", listSearchPh:"இந்தப் பிரிவில் தேடுங்கள்…",
+    learnBasic:"அடிப்படை கற்கவும்", nextLevel:"அடுத்த நிலை",
+    basicDesc:"தேர்ந்தெடுத்த மொழியின் அடிப்படை கற்றல் (ஆடியோவுடன்)",
+    phrasesDesc:"அன்றாட பயனுள்ள சொற்றொடர்கள் (ஆடியோவுடன்)",
+    sentencesDesc:"உண்மையான உரையாடலுக்கான முழு வாக்கியங்கள் (ஆடியோவுடன்)",
+    words:"வார்த்தைகள்", phrases:"சொற்றொடர்கள்", sentences:"வாக்கியங்கள்",
+    results:"தேடல் முடிவுகள்", noResults:"வார்த்தைகள் எதுவும் கிடைக்கவில்லை. வேறு தேடலை முயற்சிக்கவும்.",
+    showing:"காண்பிக்கப்படுகிறது", of:"/", learntWord:"கற்றவை",
+    markLearnt:"கற்றதாகக் குறிக்கவும்", isLearnt:"கற்றுவிட்டேன்",
+    learned:"கற்றவை", learnedDesc:"நீங்கள் கற்றதாகக் குறித்த வார்த்தைகள் (ஆடியோவுடன்)",
+    learnedEmpty:"இன்னும் இங்கே எதுவும் இல்லை. எந்தப் பிரிவையும் திறந்து ஒரு வார்த்தையில் “கற்றதாகக் குறிக்கவும்” என்பதைத் தட்டுங்கள் — அது இங்கே வந்துவிடும்.",
+    unlearn:"பிரிவுக்குத் திருப்பி அனுப்பவும்",
+    repeat:"மீண்டும் ×3", slow:"மெதுவாக", prev:"முந்தைய", next:"அடுத்த", page:"பக்கம்",
+    lvl1:"நிலை 1 · அடிப்படை", lvl2:"நிலை 2 · சொற்றொடர்", lvl3:"நிலை 3 · வாக்கியம்",
+    footer:"ஆடியோ உங்கள் தொலைபேசி அல்லது உலாவியின் உள்ளமைந்த குரலைப் பயன்படுத்துகிறது. ஒற்றை வார்த்தைகள் மெதுவாக, இரண்டு முறை ஒலிக்கும், அதனால் ஒவ்வொரு ஒலியும் தெளிவாகக் கேட்கும்.",
+    slowToast:"மெதுவாக ஒலிக்கிறது — கேளுங்கள், இரண்டு முறை ஒலிக்கும்",
+    repToast:"கேட்டு சேர்ந்து சொல்லுங்கள் — 3 முறை, முதலில் மெதுவாக",
+    noAudio:"இந்த சாதனத்தில் ஆடியோ ஆதரிக்கப்படவில்லை" }
+};
+
+/* ============ STATE ============ */
+/* Learned progress is saved PERMANENTLY in the browser's local storage, keyed
+   by the word itself (Hindi + English), so it survives closing and reopening
+   the app — and stays correct even if the word list is reordered later. */
+var LEARNT_STORE_KEY = "hla-learnt-v1";
+function wkey(w){ return w.h + "|" + w.e; }
+function loadLearnt(){
+  try{
+    var a = JSON.parse(localStorage.getItem(LEARNT_STORE_KEY) || "[]");
+    var o = {};
+    if(a && a.length) a.forEach(function(k){ o[k] = true; });
+    return o;
+  }catch(e){ return {}; }
+}
+function saveLearnt(){
+  try{ localStorage.setItem(LEARNT_STORE_KEY, JSON.stringify(Object.keys(state.learnt))); }catch(e){}
+}
+var state = { uiLang:"en", learnLang:"hi", learnt:loadLearnt(), level:1, q:"", lq:"", page:1, spage:1 };
+var PAGE_SIZE = 9;
+var synth = window.speechSynthesis || null;
+function T(){ return STRINGS[state.uiLang]; }
+/* Tamil script -> Roman letters for DISPLAY (e.g. போடா -> "poda").
+   The Tamil script text itself is kept in the data and used for audio,
+   so pronunciation stays correct Tamil. */
+function taRoman(t){
+  if(!t) return t;
+  var CONS={"க":"k","ங":"ng","ச":"s","ஞ":"ny","ட":"t","ண":"n","த":"th","ந":"n","ப":"p","ம":"m","ய":"y","ர":"r","ல":"l","வ":"v","ழ":"zh","ள":"l","ற":"r","ன":"n","ஜ":"j","ஷ":"sh","ஸ":"s","ஹ":"h"};
+  var CONS_A={"க":"ka","ங":"nga","ச":"sa","ஞ":"nya","ட":"ta","ண":"na","த":"tha","ந":"na","ப":"pa","ம":"ma","ய":"ya","ர":"ra","ல":"la","வ":"va","ழ":"zha","ள":"la","ற":"ra","ன":"na","ஜ":"ja","ஷ":"sha","ஸ":"sa","ஹ":"ha"};
+  var VOW={"அ":"a","ஆ":"aa","இ":"i","ஈ":"ee","உ":"u","ஊ":"oo","எ":"e","ஏ":"ae","ஐ":"ai","ஒ":"o","ஓ":"oo","ஔ":"au","ஃ":"kh"};
+  var SIGN={"ா":"aa","ி":"i","ீ":"ee","ு":"u","ூ":"oo","ெ":"e","ே":"ae","ை":"ai","ொ":"o","ோ":"oo","ௌ":"au"};
+  var PULLI="\u0BCD";
+  var s=String(t), out="", i=0;
+  while(i<s.length){
+    var ch=s[i];
+    if(CONS_A[ch]!==undefined){
+      var nx=s[i+1];
+      if(nx===PULLI){ out+=CONS[ch]; i+=2; }
+      else if(SIGN[nx]!==undefined){ out+=CONS[ch]+SIGN[nx]; i+=2; }
+      else { out+=CONS_A[ch]; i+=1; }
+    } else if(VOW[ch]!==undefined){ out+=VOW[ch]; i+=1; }
+    else if(ch==="\u0BCD"){ i+=1; }
+    else if(SIGN[ch]!==undefined){ out+=SIGN[ch]; i+=1; }
+    else { out+=ch; i+=1; }
+  }
+  return out;
+}
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+/* ============ AUDIO ============ */
+function pickVoice(langPrefix){
+  if(!synth) return null;
+  var vs = synth.getVoices() || [];
+  for(var i=0;i<vs.length;i++){ if(vs[i].lang && vs[i].lang.toLowerCase().indexOf(langPrefix)===0) return vs[i]; }
+  for(var j=0;j<vs.length;j++){ if(vs[j].lang && vs[j].lang.toLowerCase().indexOf(langPrefix)>-1) return vs[j]; }
+  return null;
+}
+if(synth && synth.onvoiceschanged!==undefined){ synth.onvoiceschanged=function(){}; }
+
+function speakOnce(text, lang, rate, onDone){
+  if(!synth){ toast(T().noAudio); if(onDone) onDone(); return; }
+  try{
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = lang; u.rate = rate||0.85; u.pitch = 1;
+    var v = pickVoice(lang.split("-")[0]);
+    if(v) u.voice = v;
+    var done=false;
+    function finish(){ if(!done){ done=true; if(onDone) onDone(); } }
+    u.onend = finish; u.onerror = finish;
+    /* Safety fallback: some browsers never fire onend. Slower speech needs a longer window. */
+    setTimeout(finish, Math.max(2600, (text.length*210)/((rate||0.85)) + 900));
+    synth.speak(u);
+  }catch(e){ if(onDone) onDone(); }
+}
+function speak(text, lang, btn){
+  if(!synth){ toast(T().noAudio); return; }
+  synth.cancel();
+  markPlaying(btn,true);
+  /* Slower than normal so every word is easy to follow */
+  var rate = lang==="en-IN" ? 0.95 : 0.8;
+  speakOnce(text, lang, rate, function(){ markPlaying(btn,false); });
+}
+/* Single words: play SLOWLY, twice, with a gap — long enough to actually hear and repeat */
+function speakSlow(text, lang, btn, cardEl){
+  if(!synth){ toast(T().noAudio); return; }
+  synth.cancel();
+  markPlaying(btn,true);
+  if(cardEl) cardEl.classList.add("speaking");
+  toast(T().slowToast);
+  speakOnce(text, lang, 0.5, function(){
+    setTimeout(function(){
+      speakOnce(text, lang, 0.65, function(){
+        markPlaying(btn,false);
+        if(cardEl) cardEl.classList.remove("speaking");
+      });
+    }, 650);
+  });
+}
+/* Repeat: the word being learnt, 3 times — very slow, then slow, then near-normal */
+function speakRepeat(text, lang, btn, cardEl){
+  if(!synth){ toast(T().noAudio); return; }
+  synth.cancel();
+  markPlaying(btn,true);
+  if(cardEl) cardEl.classList.add("speaking");
+  var n=0;
+  toast(T().repToast);
+  function step(){
+    n++;
+    if(n>3){ markPlaying(btn,false); if(cardEl) cardEl.classList.remove("speaking"); return; }
+    speakOnce(text, lang, n===1?0.52:(n===2?0.68:0.82), function(){ setTimeout(step, 650); });
+  }
+  step();
+}
+function markPlaying(btn,on){
+  if(!btn) return;
+  if(on) btn.classList.add("playing"); else btn.classList.remove("playing");
+}
+var toastTimer=null;
+function toast(msg){
+  var t=document.getElementById("toast");
+  t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ t.classList.remove("show"); },2600);
+}
+
+/* ============ WORD CARDS ============ */
+function levelName(l){ var s=T(); return l===1?s.lvl1:(l===2?s.lvl2:s.lvl3); }
+function targetText(w){ return w[LANGS[state.learnLang].field]; }
+function meaningLangs(){
+  var order=["hi","ta","en"], out=[], i, k;
+  if(order.indexOf(state.uiLang)>-1 && state.uiLang!==state.learnLang) out.push(state.uiLang);
+  for(i=0;i<order.length;i++){ k=order[i]; if(k!==state.learnLang && out.indexOf(k)===-1) out.push(k); }
+  return out;
+}
+function speakText(w, langKey){ return w[LANGS[langKey].field].replace(/\//g,", "); }
+
+function cardHTML(w){
+  var s=T(), learnt=state.learnt[wkey(w)], L=LANGS[state.learnLang];
+  var txt=targetText(w);
+  var dispTxt = state.learnLang==="ta" ? taRoman(txt) : txt;
+  var longCls = dispTxt.length>14 ? " long" : "";
+  var html='<article class="wcard'+(learnt?" is-learnt":"")+'" data-card="'+w._i+'">'
+    +'<div class="wtop"><span class="tag">'+esc(w.c)+'</span><span class="tag lvl">'+esc(levelName(w.l))+'</span></div>'
+    +'<div class="target '+(state.learnLang==="ta"?"ta-roman":L.cls)+longCls+'">'+esc(dispTxt)+'</div>';
+  if(state.learnLang==="hi") html+='<div class="roman">'+esc(w.r)+'</div>';
+  html+='<div class="meanings">';
+  meaningLangs().forEach(function(k){
+    var M=LANGS[k];
+    var mtxt = k==="ta" ? taRoman(w.t) : w[M.field];
+    var mcls = k==="ta" ? "ta-roman" : M.cls;
+    html+='<div class="mrow"><span class="k '+k+'">'+M.chip+'</span><span class="'+mcls+'">'+esc(mtxt)+'</span></div>';
+  });
+  html+='</div><div class="audio-row">'
+    +'<button type="button" class="abtn main" data-act="target" data-i="'+w._i+'">'+esc(L.name)+(w.l===1?" · "+esc(s.slow):"")+'</button>';
+  meaningLangs().forEach(function(k){
+    html+='<button type="button" class="abtn" data-act="mean" data-lang="'+k+'" data-i="'+w._i+'">'+esc(LANGS[k].name)+(w.l===1?" · "+esc(s.slow):"")+'</button>';
+  });
+  html+='<button type="button" class="abtn rep" data-act="rep" data-i="'+w._i+'">'+esc(s.repeat)+'</button>'
+    +'</div>'
+    +'<button type="button" class="learnt-btn'+(learnt?" on":"")+'" data-act="learnt" data-i="'+w._i+'">'+(learnt ? (state.level===4 ? "↩ "+esc(s.unlearn) : "✓ "+esc(s.isLearnt)) : "○ "+esc(s.markLearnt))+'</button>'
+    +'</article>';
+  return html;
+}
+function playWord(w, langKey, btn, cardEl){
+  var slow = w.l===1;
+  if(slow) speakSlow(speakText(w,langKey), LANGS[langKey].code, btn, cardEl);
+  else speak(speakText(w,langKey), LANGS[langKey].code, btn);
+}
+function onGridClick(ev){
+  var btn = ev.target.closest ? ev.target.closest("button[data-act]") : null;
+  if(!btn) return;
+  var i = Number(btn.getAttribute("data-i"));
+  var w = WORDS[i]; if(!w) return;
+  var act = btn.getAttribute("data-act");
+  var card = btn.closest(".wcard");
+  if(act==="target") playWord(w, state.learnLang, btn, card);
+  else if(act==="mean") playWord(w, btn.getAttribute("data-lang"), btn, card);
+  else if(act==="rep") speakRepeat(speakText(w,state.learnLang), LANGS[state.learnLang].code, btn, card);
+  else if(act==="learnt"){
+    var k = wkey(w);
+    if(state.learnt[k]) delete state.learnt[k]; else state.learnt[k]=true;
+    saveLearnt();
+    refresh();
+  }
+}
+document.getElementById("searchGrid").addEventListener("click", onGridClick);
+document.getElementById("listGrid").addEventListener("click", onGridClick);
+
+/* ============ TRANSLATOR (any word, in the app or not) ============ */
+/* ============ BUILT-IN DICTIONARY — common words & phrases, translated
+   locally and correctly. These never touch the live API, so they can never
+   come back wrong. Keys are normalised English (lowercase, no end marks). */
+var LOCAL = {
+"see there is something":{h:"देखो, वहाँ कुछ है",t:"பாருங்கள், அங்கே ஏதோ இருக்கிறது"},
+"there is something":{h:"वहाँ कुछ है",t:"அங்கே ஏதோ இருக்கிறது"},
+"look there":{h:"वहाँ देखो",t:"அங்கே பாருங்கள்"},
+"see there":{h:"वहाँ देखो",t:"அங்கே பாருங்கள்"},
+"something":{h:"कुछ",t:"ஏதோ"},
+"nothing":{h:"कुछ नहीं",t:"ஒன்றுமில்லை"},
+"everything":{h:"सब कुछ",t:"எல்லாம்"},
+"i hate you":{h:"मैं तुमसे नफ़रत करता हूँ",t:"நான் உன்னை வெறுக்கிறேன்"},
+"i love you":{h:"मैं तुमसे प्यार करता हूँ",t:"நான் உன்னை காதலிக்கிறேன்"},
+"i love you so much":{h:"मैं तुमसे बहुत प्यार करता हूँ",t:"நான் உன்னை மிகவும் காதலிக்கிறேன்"},
+"i miss you":{h:"मुझे तुम्हारी याद आती है",t:"நான் உன்னை மிஸ் செய்கிறேன்"},
+"i miss you so much":{h:"मुझे तुम्हारी बहुत याद आती है",t:"நான் உன்னை மிகவும் மிஸ் செய்கிறேன்"},
+"i trust you":{h:"मुझे तुम पर भरोसा है",t:"நான் உன்னை நம்புகிறேன்"},
+"trust me":{h:"मुझ पर भरोसा करो",t:"என்னை நம்புங்கள்"},
+"believe me":{h:"मेरी बात मानो",t:"என்னை நம்புங்கள்"},
+"don't worry":{h:"चिंता मत करो",t:"கவலைப்படாதீர்கள்"},
+"be happy":{h:"खुश रहो",t:"மகிழ்ச்சியாக இருங்கள்"},
+"take care":{h:"अपना ख्याल रखना",t:"உங்களை கவனித்துக் கொள்ளுங்கள்"},
+"good morning":{h:"शुभ प्रभात",t:"காலை வணக்கம்"},
+"good afternoon":{h:"शुभ दोपहर",t:"மதிய வணக்கம்"},
+"good evening":{h:"शुभ संध्या",t:"மாலை வணக்கம்"},
+"good night":{h:"शुभ रात्रि",t:"இரவு வணக்கம்"},
+"thank you":{h:"धन्यवाद",t:"நன்றி"},
+"how are you":{h:"आप कैसे हैं?",t:"நீங்கள் எப்படி இருக்கிறீர்கள்?"},
+"what are you doing":{h:"तुम क्या कर रहे हो?",t:"நீ என்ன செய்கிறாய்?"},
+"where are you":{h:"तुम कहाँ हो?",t:"நீ எங்கே இருக்கிறாய்?"},
+"where are you going":{h:"तुम कहाँ जा रहे हो?",t:"நீ எங்கே போகிறாய்?"},
+"come here":{h:"यहाँ आओ",t:"இங்கே வா"},
+"go there":{h:"वहाँ जाओ",t:"அங்கே போ"},
+"sit down":{h:"बैठ जाओ",t:"உட்காருங்கள்"},
+"stand up":{h:"खड़े हो जाओ",t:"எழுந்து நில்லுங்கள்"},
+"wait for me":{h:"मेरा इंतज़ार करो",t:"எனக்காக காத்திருங்கள்"},
+"listen to me":{h:"मेरी बात सुनो",t:"நான் சொல்வதை கேளுங்கள்"},
+"look at me":{h:"मेरी तरफ देखो",t:"என்னைப் பாருங்கள்"},
+"call me":{h:"मुझे फ़ोन करो",t:"என்னை அழையுங்கள்"},
+"call me tomorrow":{h:"मुझे कल फ़ोन करना",t:"நாளை என்னை அழையுங்கள்"},
+"message me":{h:"मुझे मैसेज करो",t:"எனக்கு மெசேஜ் செய்யுங்கள்"},
+"i am coming":{h:"मैं आ रहा हूँ",t:"நான் வருகிறேன்"},
+"i am going":{h:"मैं जा रहा हूँ",t:"நான் போகிறேன்"},
+"i am here":{h:"मैं यहाँ हूँ",t:"நான் இங்கே இருக்கிறேன்"},
+"i am busy":{h:"मैं व्यस्त हूँ",t:"நான் பிஸியாக இருக்கிறேன்"},
+"i am tired":{h:"मैं थक गया हूँ",t:"நான் சோர்வாக இருக்கிறேன்"},
+"i am happy":{h:"मैं खुश हूँ",t:"நான் மகிழ்ச்சியாக இருக்கிறேன்"},
+"i am sad":{h:"मैं दुखी हूँ",t:"நான் சோகமாக இருக்கிறேன்"},
+"i am sorry":{h:"मुझे माफ़ करो",t:"என்னை மன்னியுங்கள்"},
+"sorry":{h:"माफ़ करो",t:"மன்னிக்கவும்"},
+"please forgive me":{h:"कृपया मुझे माफ़ कर दो",t:"தயவுசெய்து என்னை மன்னியுங்கள்"},
+"thank you so much":{h:"आपका बहुत-बहुत धन्यवाद",t:"உங்களுக்கு மிக்க நன்றி"},
+"thanks":{h:"धन्यवाद",t:"நன்றி"},
+"i don't know":{h:"मुझे नहीं पता",t:"எனக்கு தெரியாது"},
+"i know":{h:"मुझे पता है",t:"எனக்கு தெரியும்"},
+"i understand":{h:"मैं समझ गया",t:"எனக்கு புரிகிறது"},
+"i don't understand":{h:"मुझे समझ नहीं आया",t:"எனக்கு புரியவில்லை"},
+"do you understand":{h:"क्या तुम समझ गए?",t:"உங்களுக்கு புரிகிறதா?"},
+"what is this":{h:"यह क्या है?",t:"இது என்ன?"},
+"what happened":{h:"क्या हुआ?",t:"என்ன ஆச்சு?"},
+"i need you":{h:"मुझे तुम्हारी ज़रूरत है",t:"எனக்கு நீ தேவை"},
+"i want you":{h:"मुझे तुम चाहिए",t:"எனக்கு நீ வேண்டும்"},
+"stay with me":{h:"मेरे साथ रहो",t:"என்னுடன் இருங்கள்"},
+"don't go":{h:"मत जाओ",t:"போகாதீர்கள்"},
+"don't leave me":{h:"मुझे छोड़कर मत जाओ",t:"என்னை விட்டு போகாதீர்கள்"},
+"come back":{h:"वापस आओ",t:"திரும்பி வாருங்கள்"},
+"i will come back":{h:"मैं वापस आऊँगा",t:"நான் திரும்பி வருவேன்"},
+"see you tomorrow":{h:"कल मिलते हैं",t:"நாளை சந்திப்போம்"},
+"see you soon":{h:"जल्द मिलते हैं",t:"விரைவில் சந்திப்போம்"},
+"good luck":{h:"शुभकामनाएँ",t:"நல்வாழ்த்துகள்"},
+"happy birthday":{h:"जन्मदिन मुबारक हो",t:"பிறந்தநாள் வாழ்த்துகள்"},
+"i am in love":{h:"मुझे प्यार हो गया है",t:"நான் காதலில் இருக்கிறேன்"},
+"you are my love":{h:"तुम मेरी मोहब्बत हो",t:"நீ என் காதல்"},
+"my love":{h:"मेरी जान",t:"என் அன்பே"},
+"sweetheart":{h:"जान",t:"அன்பே"},
+"dear":{h:"प्रिय",t:"அன்பே"},
+"forever":{h:"हमेशा के लिए",t:"என்றென்றும்"},
+"never":{h:"कभी नहीं",t:"ஒருபோதும் இல்லை"},
+"promise":{h:"वादा",t:"வாக்குறுதி"},
+"i promise":{h:"मैं वादा करता हूँ",t:"நான் வாக்குறுதி அளிக்கிறேன்"},
+"really":{h:"सच में",t:"உண்மையில்"},
+"truly":{h:"सचमुच",t:"உண்மையாக"},
+"please":{h:"कृपया",t:"தயவுசெய்து"},
+"wait":{h:"रुको",t:"காத்திருங்கள்"},
+"stop":{h:"रुको",t:"நிறுத்துங்கள்"},
+"come":{h:"आओ",t:"வாருங்கள்"},
+"go":{h:"जाओ",t:"போங்கள்"},
+"eat":{h:"खाओ",t:"சாப்பிடுங்கள்"},
+"drink":{h:"पियो",t:"குடியுங்கள்"},
+"sleep":{h:"नींद",t:"தூக்கம்"},
+"wake up":{h:"जागो",t:"எழுந்திருங்கள்"},
+"bad":{h:"बुरा",t:"கெட்டது"},
+"beautiful":{h:"सुंदर",t:"அழகான"},
+"very good":{h:"बहुत अच्छा",t:"மிகவும் நல்லது"},
+"how much":{h:"कितना?",t:"எவ்வளவு?"},
+"why":{h:"क्यों",t:"ஏன்"},
+"when":{h:"कब",t:"எப்போது"},
+"where":{h:"कहाँ",t:"எங்கே"},
+"who":{h:"कौन",t:"யார்"},
+"what":{h:"क्या",t:"என்ன"},
+"how":{h:"कैसे",t:"எப்படி"},
+"which":{h:"कौन सा",t:"எது"},
+"i":{h:"मैं",t:"நான்"},
+"you":{h:"तुम",t:"நீ"},
+"he":{h:"वह",t:"அவன்"},
+"she":{h:"वह",t:"அவள்"},
+"we":{h:"हम",t:"நாம்"},
+"they":{h:"वे",t:"அவர்கள்"},
+"this":{h:"यह",t:"இது"},
+"that":{h:"वह",t:"அது"},
+"here":{h:"यहाँ",t:"இங்கே"},
+"there":{h:"वहाँ",t:"அங்கே"},
+"now":{h:"अब",t:"இப்போது"},
+"yesterday":{h:"बीता कल",t:"நேற்று"},
+"day":{h:"दिन",t:"நாள்"},
+"week":{h:"सप्ताह",t:"வாரம்"},
+"month":{h:"महीना",t:"மாதம்"},
+"year":{h:"साल",t:"ஆண்டு"},
+"sun":{h:"सूरज",t:"சூரியன்"},
+"moon":{h:"चाँद",t:"நிலா"},
+"star":{h:"तारा",t:"நட்சத்திரம்"},
+"rain":{h:"बारिश",t:"மழை"},
+"hot":{h:"गर्म",t:"சூடான"},
+"cold":{h:"ठंडा",t:"குளிர்"},
+"dog":{h:"कुत्ता",t:"நாய்"},
+"cat":{h:"बिल्ली",t:"பூனை"},
+"bird":{h:"पक्षी",t:"பறவை"},
+"fish":{h:"मछली",t:"மீன்"},
+"king":{h:"राजा",t:"ராஜா"},
+"queen":{h:"रानी",t:"ராணி"},
+"boy":{h:"लड़का",t:"பையன்"},
+"girl":{h:"लड़की",t:"பெண்"},
+"man":{h:"आदमी",t:"ஆண்"},
+"woman":{h:"औरत",t:"பெண்"},
+"husband":{h:"पति",t:"கணவன்"},
+"wife":{h:"पत्नी",t:"மனைவி"},
+"life":{h:"ज़िंदगी",t:"வாழ்க்கை"},
+"heart":{h:"दिल",t:"இதயம்"},
+"god":{h:"भगवान",t:"கடவுள்"},
+"dream":{h:"सपना",t:"கனவு"},
+"truth":{h:"सच",t:"உண்மை"},
+"lie":{h:"झूठ",t:"பொய்"},
+"tell me the truth":{h:"मुझे सच बताओ",t:"எனக்கு உண்மையை சொல்லுங்கள்"},
+"don't lie":{h:"झूठ मत बोलो",t:"பொய் சொல்லாதீர்கள்"},
+"i am telling the truth":{h:"मैं सच कह रहा हूँ",t:"நான் உண்மையை சொல்கிறேன்"},
+"help me":{h:"मेरी मदद करो",t:"எனக்கு உதவுங்கள்"},
+"can you help me":{h:"क्या आप मेरी मदद कर सकते हैं?",t:"எனக்கு உதவ முடியுமா?"},
+"emergency":{h:"आपातकाल",t:"அவசரநிலை"},
+"doctor":{h:"डॉक्टर",t:"மருத்துவர்"},
+"i am not feeling well":{h:"मेरी तबीयत ठीक नहीं है",t:"எனக்கு உடல்நிலை சரியில்லை"},
+"where is the hospital":{h:"अस्पताल कहाँ है?",t:"மருத்துவமனை எங்கே இருக்கிறது?"},
+"where is the bathroom":{h:"बाथरूम कहाँ है?",t:"குளியலறை எங்கே இருக்கிறது?"},
+"i am lost":{h:"मैं रास्ता भटक गया हूँ",t:"நான் வழி தவறிவிட்டேன்"},
+"speak slowly":{h:"धीरे बोलो",t:"மெதுவாக பேசுங்கள்"},
+"say it again":{h:"फिर से कहो",t:"மீண்டும் சொல்லுங்கள்"},
+"one minute":{h:"एक मिनट",t:"ஒரு நிமிடம்"},
+"just a moment":{h:"बस एक पल",t:"ஒரு நிமிடம் காத்திருங்கள்"},
+"let's go":{h:"चलो चलें",t:"போகலாம் வாருங்கள்"},
+"i am ready":{h:"मैं तैयार हूँ",t:"நான் தயாராக இருக்கிறேன்"},
+"are you okay":{h:"क्या तुम ठीक हो?",t:"நீங்கள் நலமாக இருக்கிறீர்களா?"},
+"i am okay":{h:"मैं ठीक हूँ",t:"நான் நலமாக இருக்கிறேன்"},
+"of course":{h:"बिल्कुल",t:"நிச்சயமாக"},
+"i think so":{h:"मुझे ऐसा लगता है",t:"நான் அப்படித்தான் நினைக்கிறேன்"},
+"i don't think so":{h:"मुझे ऐसा नहीं लगता",t:"நான் அப்படி நினைக்கவில்லை"},
+"let me think":{h:"मुझे सोचने दो",t:"என்னை யோசிக்க விடுங்கள்"},
+"give me some time":{h:"मुझे कुछ समय दो",t:"எனக்கு கொஞ்சம் நேரம் கொடுங்கள்"},
+"i need some time":{h:"मुझे कुछ समय चाहिए",t:"எனக்கு கொஞ்சம் நேரம் வேண்டும்"},
+"leave it":{h:"छोड़ दो",t:"விட்டுவிடுங்கள்"},
+"forget it":{h:"भूल जाओ",t:"மறந்துவிடுங்கள்"},
+"stay":{h:"रुको",t:"இருங்கள்"},
+"i will wait":{h:"मैं इंतज़ार करूँगा",t:"நான் காத்திருப்பேன்"},
+"i am waiting":{h:"मैं इंतज़ार कर रहा हूँ",t:"நான் காத்திருக்கிறேன்"},
+"are you there":{h:"क्या तुम वहाँ हो?",t:"நீங்கள் அங்கே இருக்கிறீர்களா?"},
+"talk to me":{h:"मुझसे बात करो",t:"என்னிடம் பேசுங்கள்"},
+"i want to talk to you":{h:"मैं तुमसे बात करना चाहता हूँ",t:"நான் உங்களிடம் பேச விரும்புகிறேன்"},
+"call me when you are free":{h:"जब फ्री हो तो मुझे फ़ोन करना",t:"நீங்கள் ஃப்ரீயாக இருக்கும்போது என்னை அழையுங்கள்"},
+"let me know":{h:"मुझे बताना",t:"எனக்கு தெரியப்படுத்துங்கள்"},
+"good job":{h:"बहुत बढ़िया",t:"சிறப்பாக செய்தீர்கள்"},
+"well done":{h:"शाबाश",t:"நன்றாக செய்தீர்கள்"},
+"you are mine":{h:"तुम मेरे हो",t:"நீ எனக்கு சொந்தம்"},
+"i am yours":{h:"मैं तुम्हारा हूँ",t:"நான் உனக்கு சொந்தம்"},
+"marry me":{h:"मुझसे शादी करो",t:"என்னை திருமணம் செய்துகொள்ளுங்கள்"},
+"will you marry me":{h:"क्या तुम मुझसे शादी करोगी?",t:"என்னை திருமணம் செய்துகொள்வீர்களா?"},
+"i can't live without you":{h:"मैं तुम्हारे बिना नहीं रह सकता",t:"நான் உன்னை இல்லாமல் வாழ முடியாது"},
+"you are my life":{h:"तुम मेरी ज़िंदगी हो",t:"நீ என் வாழ்க்கை"},
+"i need to go":{h:"मुझे जाना है",t:"நான் போக வேண்டும்"},
+"i am going home":{h:"मैं घर जा रहा हूँ",t:"நான் வீட்டிற்கு போகிறேன்"},
+"i am at home":{h:"मैं घर पर हूँ",t:"நான் வீட்டில் இருக்கிறேன்"},
+"eat food":{h:"खाना खाओ",t:"சாப்பாடு சாப்பிடுங்கள்"},
+"did you eat":{h:"क्या तुमने खाना खाया?",t:"நீங்கள் சாப்பிட்டீர்களா?"},
+"have you eaten":{h:"क्या तुमने खाना खाया?",t:"நீங்கள் சாப்பிட்டீர்களா?"},
+"i ate":{h:"मैंने खाना खा लिया",t:"நான் சாப்பிட்டுவிட்டேன்"},
+"drink water":{h:"पानी पियो",t:"தண்ணீர் குடியுங்கள்"},
+"i am sleepy":{h:"मुझे नींद आ रही है",t:"எனக்கு தூக்கம் வருகிறது"},
+"go to sleep":{h:"सो जाओ",t:"தூங்க போங்கள்"},
+"sweet dreams":{h:"मीठे सपने",t:"இனிய கனவுகள்"}
+};
+function normKey(q){
+  return q.toLowerCase().replace(/\s+/g," ").replace(/[.?!।,;:"]+$/,"").trim();
+}
+
+var transCache={}, transTimer=null, transSeq=0, curTrans=null, curTransSrc="en", trAudio=null;
+var TR_LANGS=[["en","English"],["hi","हिन्दी"],["ta","தமிழ்"]];
+var KNOWN_NAMES=["ancy jeslin","ancy","harsh verma","harsh","jeslin"];
+
+/* ============ OFFLINE DETECTION (new translator) ============ */
+function isOffline(){ return !navigator.onLine; }
+function showOffline(on){
+  var b=document.getElementById("offlineBar");
+  if(b) b.hidden=!on;
+}
+window.addEventListener("offline", function(){ showOffline(true); });
+window.addEventListener("online", function(){ showOffline(false); toast("Back online."); });
+function hardRefresh(){ location.reload(); }
+document.querySelectorAll(".js-refresh").forEach(function(b){ b.addEventListener("click", hardRefresh); });
+showOffline(isOffline());
+
+/* Script-based hint only — the live APIs auto-detect the real source language */
+function scriptLang(text){
+  if(/[ऀ-ॿ]/.test(text)) return "hi";
+  if(/[஀-௿]/.test(text)) return "ta";
+  return "en";
+}
+function withTimeoutFetch(url, ms){
+  var ctrl=("AbortController" in window) ? new AbortController() : null;
+  var t=ctrl ? setTimeout(function(){ ctrl.abort(); }, ms||8000) : null;
+  var opts=ctrl ? {signal:ctrl.signal} : {};
+  return fetch(url, opts).then(function(r){ if(t) clearTimeout(t); return r; }, function(e){ if(t) clearTimeout(t); throw e; });
+}
+/* Primary: Google translate.googleapis.com gtx endpoint — sl=auto auto-detects the input language */
+function gtxFetch(text, tl){
+  var u="https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl="+tl+"&dt=t&q="+encodeURIComponent(text);
+  return withTimeoutFetch(u, 8000).then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); }).then(function(j){
+    if(!j || !j[0]) throw new Error("bad");
+    var out="";
+    j[0].forEach(function(seg){ if(seg && seg[0]) out+=seg[0]; });
+    if(!out) throw new Error("bad");
+    return {text:out, src:j[2]||scriptLang(text)};
+  });
+}
+/* Fallback: MyMemory free API (only used when the Google endpoint fails) */
+function myMemoryFetch(text, tl, sl){
+  var u="https://api.mymemory.translated.net/get?q="+encodeURIComponent(text)+"&langpair="+encodeURIComponent((sl||"en")+"|"+tl);
+  return withTimeoutFetch(u, 8000).then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); }).then(function(j){
+    var out=(j && j.responseData) ? j.responseData.translatedText : "";
+    if(!out) throw new Error("bad");
+    if(/QUERY LENGTH LIMIT|MYMEMORY WARNING|INVALID EMAIL|NO QUERY SPECIFIED/i.test(out)) throw new Error("bad");
+    /* Fuzzy-match guard: a "translation" many times longer than the input is
+       an unrelated sentence, not a translation — never show it. */
+    if(out.length > text.length*3 + 60) throw new Error("fuzzy");
+    return {text:out, src:sl||"en"};
+  });
+}
+/* SCRIPT VALIDATION — PROTECTION 2: a translation is only ever shown if it is
+   really written in the target language's script. Hindi MUST contain
+   Devanagari and no Tamil letters; Tamil MUST contain Tamil letters and no
+   Devanagari; English must be plain Latin. A result that just echoes the
+   input back unchanged is also rejected (unless it IS the source language). */
+function scriptOk(text, lang){
+  if(!text) return false;
+  var t=String(text);
+  if(lang==="hi") return /[ऀ-ॿ]/.test(t) && !/[஀-௿]/.test(t);
+  if(lang==="ta") return /[஀-௿]/.test(t) && !/[ऀ-ॿ]/.test(t);
+  if(lang==="en") return /[A-Za-z]/.test(t) && !/[ऀ-ॿ஀-௿]/.test(t);
+  return true;
+}
+function validScript(text, lang, srcText){
+  if(!scriptOk(text, lang)) return false;
+  if(srcText && String(text).trim().toLowerCase()===String(srcText).trim().toLowerCase()) return false;
+  return true;
+}
+/* One language: Google gtx first, MyMemory as fallback; both must pass
+   script validation or the language is left blank — wrong text is never shown. */
+function translateOne(text, tl, slHint){
+  return gtxFetch(text, tl).then(function(r){
+    if(r.src!==tl && !validScript(r.text, tl, text)) throw new Error("script");
+    if(r.src===tl && !scriptOk(r.text, tl)) throw new Error("script");
+    return r;
+  }).catch(function(){
+    return myMemoryFetch(text, tl, slHint).then(function(r){
+      if(!validScript(r.text, tl, text)) throw new Error("script");
+      return r;
+    });
+  });
+}
+/* Translate a name-free text into all three languages. The source language is
+   auto-detected by the gtx endpoint; its row is the text exactly as typed. */
+function translateAll(text){
+  var hint=scriptLang(text);
+  var probeTl=(hint==="en") ? "hi" : "en";
+  return gtxFetch(text, probeTl).then(function(pr){
+    var src=pr.src||hint;
+    var firstOk=(src!==probeTl && validScript(pr.text, probeTl, text)) ? pr.text : "";
+    return finish(src, probeTl, firstOk);
+  }).catch(function(){
+    return finish(hint, null, "");
+  });
+  function finish(src, doneTl, doneText){
+    var res={}; res[src]=text;
+    var jobs=TR_LANGS.map(function(pair){
+      var c=pair[0];
+      if(c===src) return Promise.resolve([c, text]);
+      if(c===doneTl && doneText) return Promise.resolve([c, doneText]);
+      return translateOne(text, c, src).then(function(r){ return [c, r.text]; }).catch(function(){ return [c, ""]; });
+    });
+    return Promise.all(jobs).then(function(rows){
+      rows.forEach(function(row){ if(row[1]) res[row[0]]=row[1]; });
+      return {res:res, src:src};
+    });
+  }
+}
+/* NAMES ARE NEVER TRANSLATED — PROTECTION 1. If the typed text is a name plus
+   a phrase the built-in dictionary knows (e.g. "ancy how are you"), the name
+   is kept exactly as typed and only the phrase is translated, then the two
+   are joined: "Ancy, आप कैसे हैं?" */
+function capName(n){
+  return n.split(" ").map(function(x){ return x ? x.charAt(0).toUpperCase()+x.slice(1) : x; }).join(" ");
+}
+function nameSplit(key){
+  var toks = key.split(" ");
+  if(toks.length < 3) return null;
+  var i, rest;
+  for(i=1; i<=toks.length-2; i++){
+    rest = toks.slice(i).join(" ");
+    if(LOCAL[rest]) return { name:capName(toks.slice(0,i).join(" ").replace(/[,;:\s]+$/, "")), loc:LOCAL[rest], pos:"pre" };
+  }
+  for(i=1; i<=toks.length-2; i++){
+    rest = toks.slice(0, toks.length-i).join(" ");
+    if(LOCAL[rest]) return { name:capName(toks.slice(toks.length-i).join(" ").replace(/^[,;:\s]+/, "")), loc:LOCAL[rest], pos:"post" };
+  }
+  return null;
+}
+/* For live translation: find a known name (or a Capitalised name after the
+   first word) anywhere in the text. The name is cut out before anything is
+   sent to the APIs and put back exactly as typed afterwards, so no engine
+   can ever translate or transliterate it. */
+function findName(q){
+  var i, nm, re, m;
+  for(i=0; i<KNOWN_NAMES.length; i++){
+    nm=KNOWN_NAMES[i];
+    re=new RegExp("(^|[^A-Za-z])("+nm.replace(/ /g,"\\s+")+")(?=[^A-Za-z]|$)", "i");
+    m=re.exec(q);
+    if(m){
+      var start=m.index+m[1].length;
+      return { name:capName(m[2]), start:start, end:start+m[2].length };
+    }
+  }
+  var toks=q.split(" ");
+  var pos=0;
+  for(i=1; i<toks.length; i++){
+    pos+=toks[i-1].length+1;
+    var clean=toks[i].replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, "");
+    if(/^[A-Z][a-z]+$/.test(clean) && ["Hindi","Tamil","English","India"].indexOf(clean)===-1){
+      var st=q.indexOf(clean, pos);
+      return { name:clean, start:st, end:st+clean.length };
+    }
+  }
+  return null;
+}
+/* Hindi voice: Google TTS first, device voice as backup (new translator) */
+function speakHindiTTS(text, btn){
+  if(!text) return;
+  try{ if(trAudio){ trAudio.pause(); trAudio=null; } }catch(e){}
+  if(synth) synth.cancel();
+  markPlaying(btn, true);
+  var url="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=hi&q="+encodeURIComponent(text.slice(0,190));
+  var a=new Audio(url); trAudio=a;
+  var fell=false;
+  function fb(){ if(fell) return; fell=true; markPlaying(btn, false); deviceVoiceHi(text, btn); }
+  a.onerror=fb;
+  a.onended=function(){ markPlaying(btn, false); };
+  try{
+    var p=a.play();
+    if(p && p.catch) p.catch(fb);
+  }catch(e){ fb(); }
+}
+function deviceVoiceHi(text, btn){
+  if(!synth){ toast(T().noAudio); return; }
+  markPlaying(btn, true);
+  speakOnce(text, "hi-IN", 0.85, function(){ markPlaying(btn, false); });
+}
+/* Results: one row per language — English, हिन्दी, தமிழ் (Tamil shown in Roman
+   letters like the rest of the app; the Tamil script text is kept for audio).
+   A language whose translation failed validation shows "—", never wrong text. */
+function renderTransCard(res, from){
+  curTrans=res; curTransSrc=from||"en";
+  var names={en:"English", hi:"हिन्दी", ta:"தமிழ்"};
+  var srcNames={en:"English", hi:"Hindi", ta:"Tamil"};
+  var html='<div class="trans-head"><span class="trans-title">'+esc(T().transTitle)+'</span><span class="tag lvl">Detected: '+esc(srcNames[curTransSrc]||curTransSrc)+'</span></div>';
+  TR_LANGS.forEach(function(pair){
+    var c=pair[0], raw=res[c]||"";
+    var shown = raw ? (c==="ta" ? taRoman(raw) : raw) : "—";
+    html+='<div class="tres"><div class="l"><span>'+esc(names[c])+'</span>'
+      + (raw ? '<button type="button" class="spk" data-tact="play" data-lang="'+c+'">🔊 Listen</button>' : "")
+      + '</div><div class="t '+(c==="hi"?"dev":(c==="ta"?"ta-roman":""))+'" lang="'+c+'">'+esc(shown)+'</div></div>';
+  });
+  document.getElementById("transArea").innerHTML=html;
+}
+function doTranslate(q, speakIt){
+  var seq=++transSeq, key=normKey(q);
+  if(transCache[key]){
+    var c0=transCache[key];
+    renderTransCard(c0.res, c0.src);
+    if(speakIt && c0.res.hi) speakHindiTTS(c0.res.hi, null);
+    return;
+  }
+  var fromHint=scriptLang(q);
+  /* Built-in dictionary first — correct by construction, works offline */
+  var local = fromHint==="en" ? LOCAL[key] : null;
+  if(local){
+    var lres={en:q, hi:local.h, ta:local.t};
+    transCache[key]={res:lres, src:"en"};
+    renderTransCard(lres, "en");
+    if(speakIt) speakHindiTTS(lres.hi, null);
+    return;
+  }
+  /* Name + known phrase: keep the name untouched, translate only the phrase */
+  var ns = fromHint==="en" ? nameSplit(key) : null;
+  if(ns){
+    var punct0 = /\?\s*$/.test(q) ? "?" : (/!\s*$/.test(q) ? "!" : "");
+    if(!punct0){ var pm = /[?!]$/.exec(ns.loc.h.replace(/\s+$/, "")); if(pm) punct0 = pm[0]; }
+    var hCore = ns.loc.h.replace(/[.?!।]+$/, ""), tCore = ns.loc.t.replace(/[.?!।]+$/, "");
+    var nres = { en:q,
+      hi: ns.pos==="pre" ? ns.name+", "+hCore+punct0 : hCore+", "+ns.name+punct0,
+      ta: ns.pos==="pre" ? ns.name+", "+tCore+punct0 : tCore+", "+ns.name+punct0 };
+    transCache[key]={res:nres, src:"en"};
+    renderTransCard(nres, "en");
+    if(speakIt) speakHindiTTS(nres.hi, null);
+    return;
+  }
+  if(isOffline()){ showOffline(true); document.getElementById("transArea").innerHTML='<div class="trans-card err">'+esc(T().transError)+'</div>'; return; }
+  showOffline(false);
+  var nm=findName(q);
+  var work;
+  if(nm){
+    /* Cut the name out, translate the two sides separately, put the name
+       back exactly as typed — it is never sent to a translation engine. */
+    var left=q.slice(0, nm.start).replace(/[\s,;:]+$/, "").replace(/[.?!।]+$/, "");
+    var right=q.slice(nm.end).replace(/^[\s,;:]+/, "").replace(/[.?!।]+$/, "");
+    var punct=/\?\s*$/.test(q) ? "?" : (/!\s*$/.test(q) ? "!" : "");
+    var lp = left ? translateAll(left) : Promise.resolve(null);
+    var rp = right ? translateAll(right) : Promise.resolve(null);
+    work=Promise.all([lp, rp]).then(function(pr){
+      var src=(pr[0] && pr[0].src) || (pr[1] && pr[1].src) || fromHint;
+      if(!left && !right) return { res:{en:nm.name, hi:nm.name, ta:nm.name}, src:src };
+      var res={}; res[src]=q;
+      ["en","hi","ta"].forEach(function(c){
+        if(c===src) return;
+        if(left && !(pr[0] && pr[0].res[c])) return;
+        if(right && !(pr[1] && pr[1].res[c])) return;
+        var segs=[];
+        if(left) segs.push(pr[0].res[c].replace(/[.?!।]+$/, ""));
+        segs.push(nm.name);
+        if(right) segs.push(pr[1].res[c].replace(/[.?!।]+$/, ""));
+        res[c]=segs.join((left && right) ? " " : ", ")+punct;
+      });
+      return {res:res, src:src};
+    });
+  } else {
+    work=translateAll(q);
+  }
+  work.then(function(out){
+    if(seq!==transSeq) return;
+    var anyOk=["en","hi","ta"].some(function(c){ return c!==out.src && !!out.res[c]; });
+    if(!anyOk){
+      showOffline(true);
+      document.getElementById("transArea").innerHTML='<div class="trans-card err">'+esc(T().transError)+'</div>';
+      return;
+    }
+    transCache[key]={res:out.res, src:out.src};
+    renderTransCard(out.res, out.src);
+    if(speakIt && out.res.hi) speakHindiTTS(out.res.hi, null);
+  }).catch(function(){
+    if(seq!==transSeq) return;
+    showOffline(true);
+  });
+}
+document.getElementById("transArea").addEventListener("click", function(ev){
+  var btn = ev.target.closest ? ev.target.closest("button[data-tact]") : null;
+  if(!btn || !curTrans) return;
+  var lang = btn.getAttribute("data-lang") || "hi";
+  var text = curTrans[lang]; if(!text) return;
+  var clean = text.replace(/\//g,", ");
+  if(lang==="hi") speakHindiTTS(clean, btn);
+  else if(clean.indexOf(" ")===-1) speakSlow(clean, LANGS[lang].code, btn, btn.closest(".tres"));
+  else speak(clean, LANGS[lang].code, btn);
+});
+/* Translate button + Enter key: run the translator now, with Hindi audio */
+function explicitTranslate(){
+  var inp=document.getElementById("searchInput");
+  var q=inp.value.trim();
+  if(!q){ inp.focus(); return; }
+  state.q=q; state.spage=1;
+  document.getElementById("levelRows").hidden=true;
+  document.getElementById("pageFooter").hidden=true;
+  document.getElementById("searchResults").hidden=false;
+  document.getElementById("searchClear").classList.add("show");
+  renderSearch();
+  clearTimeout(transTimer);
+  var key=normKey(q);
+  if(transCache[key]){
+    var c=transCache[key];
+    renderTransCard(c.res, c.src);
+    if(c.res.hi) speakHindiTTS(c.res.hi, null);
+  } else {
+    transSeq++;
+    document.getElementById("transArea").innerHTML='<div class="trans-card"><div class="trans-loading">'+esc(T().translating)+'</div></div>';
+    doTranslate(q, true);
+  }
+}
+document.getElementById("translateBtn").addEventListener("click", explicitTranslate);
+document.getElementById("searchInput").addEventListener("keydown", function(e){
+  if(e.key==="Enter"){ e.preventDefault(); explicitTranslate(); }
+});
+/* ============ RENDER ============ */
+function withIdx(list){ return list.map(function(w){ var c={}; for(var k in w) c[k]=w[k]; c._i=WORDS.indexOf(w); return c; }); }
+function renderSearch(){
+  var s=T(), q=state.q, ql=q.toLowerCase();
+  var list = q ? WORDS.filter(function(w){
+    return (w.h+" "+w.r+" "+w.t+" "+taRoman(w.t)+" "+w.e+" "+w.c).toLowerCase().indexOf(ql)>-1;
+  }) : [];
+  var exact = !!q && list.some(function(w){
+    var parts=w.e.toLowerCase().split("/").map(function(x){ return x.trim(); });
+    return ql===w.r.toLowerCase() || q===w.h || q===w.t || parts.indexOf(ql)>-1;
+  });
+  var area=document.getElementById("transArea");
+  var sPages = Math.max(1, Math.ceil(list.length/PAGE_SIZE));
+  if(state.spage>sPages) state.spage=sPages;
+  if(state.spage<1) state.spage=1;
+  var sSlice = list.slice((state.spage-1)*PAGE_SIZE, state.spage*PAGE_SIZE);
+  document.getElementById("searchGrid").innerHTML = withIdx(sSlice).map(cardHTML).join("");
+  var spg=document.getElementById("searchPager");
+  spg.hidden = list.length<=PAGE_SIZE;
+  if(!spg.hidden){
+    document.getElementById("searchPageInfo").textContent = s.page+" "+state.spage+" "+s.of+" "+sPages;
+    document.getElementById("searchPrevBtn").disabled = state.spage<=1;
+    document.getElementById("searchNextBtn").disabled = state.spage>=sPages;
+  }
+  if(q && !exact){
+    /* Not a saved word — translate it live, right here below the search bar */
+    document.getElementById("searchTitle").textContent = list.length ? s.related : s.transTitle;
+    document.getElementById("searchCount").textContent = list.length ? (list.length+" "+s.words) : "";
+    document.getElementById("searchEmpty").hidden = true;
+    if(transCache[normKey(q)]){
+      renderTransCard(transCache[normKey(q)].res, transCache[normKey(q)].src);
+    } else {
+      transSeq++;
+      area.innerHTML='<div class="trans-card"><div class="trans-loading">'+esc(s.translating)+'</div></div>';
+      clearTimeout(transTimer);
+      transTimer=setTimeout(function(){ doTranslate(q); }, 450);
+    }
+  } else {
+    transSeq++;
+    clearTimeout(transTimer);
+    area.innerHTML="";
+    curTrans=null;
+    document.getElementById("searchTitle").textContent = s.results;
+    document.getElementById("searchCount").textContent = s.showing+" "+list.length+" "+s.of+" "+WORDS.length+" "+s.words;
+    var em=document.getElementById("searchEmpty");
+    em.hidden = list.length>0;
+    em.textContent = s.noResults;
+  }
+}
+function unit0(lv){ var s=T(); return (lv===1||lv===4)?s.words:(lv===2?s.phrases:s.sentences); }
+function renderList(){
+  var s=T(), lv=state.level, q=state.lq.toLowerCase();
+  /* Learned words MOVE out of their section into the Learned section (lv 4) */
+  var list = lv===4
+    ? WORDS.filter(function(w){ return !!state.learnt[wkey(w)]; })
+    : WORDS.filter(function(w){ return w.l===lv && !state.learnt[wkey(w)]; });
+  if(q) list = list.filter(function(w){
+    return (w.h+" "+w.r+" "+w.t+" "+taRoman(w.t)+" "+w.e+" "+w.c).toLowerCase().indexOf(q)>-1;
+  });
+  var pages = Math.max(1, Math.ceil(list.length/PAGE_SIZE));
+  if(state.page>pages) state.page=pages;
+  if(state.page<1) state.page=1;
+  var slice = list.slice((state.page-1)*PAGE_SIZE, state.page*PAGE_SIZE);
+  document.getElementById("listGrid").innerHTML = withIdx(slice).map(cardHTML).join("");
+  var pg=document.getElementById("listPager");
+  pg.hidden = list.length<=PAGE_SIZE;
+  if(!pg.hidden){
+    document.getElementById("listPageInfo").textContent = s.page+" "+state.page+" "+s.of+" "+pages+" · "+list.length+" "+unit0(lv);
+    document.getElementById("listPrevBtn").disabled = state.page<=1;
+    document.getElementById("listNextBtn").disabled = state.page>=pages;
+  }
+  var em=document.getElementById("listEmpty");
+  em.hidden = list.length>0;
+  em.textContent = (lv===4 && !q) ? s.learnedEmpty : s.noResults;
+  if(lv===4){
+    var ltotal = Object.keys(state.learnt).length;
+    document.getElementById("listTitle").textContent = s.learned+" — "+LANGS[state.learnLang].name;
+    document.getElementById("listSub").textContent = s.learnedDesc+" · "+(q ? (list.length+" "+s.of+" "+ltotal) : ltotal)+" "+s.words;
+    return;
+  }
+  var title = lv===1 ? s.learnBasic : s.nextLevel;
+  var total = WORDS.filter(function(w){ return w.l===lv && !state.learnt[wkey(w)]; }).length;
+  var unit = lv===1 ? s.words : (lv===2 ? s.phrases : s.sentences);
+  var desc = lv===1 ? s.basicDesc : (lv===2 ? s.phrasesDesc : s.sentencesDesc);
+  document.getElementById("listTitle").textContent = title+" — "+LANGS[state.learnLang].name;
+  document.getElementById("listSub").textContent = desc+" · "+(q ? (list.length+" "+s.of+" "+total) : total)+" "+unit;
+}
+function remainingCount(lv){ return WORDS.filter(function(w){ return w.l===lv && !state.learnt[wkey(w)]; }).length; }
+function updateCounts(){
+  var s=T();
+  document.getElementById("learntChip").textContent = "✓ "+Object.keys(state.learnt).length+" "+s.learntWord;
+  document.getElementById("rowCount1").textContent = remainingCount(1)+" "+s.words;
+  document.getElementById("rowCount2").textContent = remainingCount(2)+" "+s.phrases;
+  document.getElementById("rowCount3").textContent = remainingCount(3)+" "+s.sentences;
+  document.getElementById("rowCount4").textContent = Object.keys(state.learnt).length+" "+s.words;
+}
+function refresh(){
+  updateCounts();
+  if(state.q) renderSearch();
+  if(document.getElementById("page-list").classList.contains("active")) renderList();
+}
+
+/* ============ UI LANGUAGE ============ */
+function applyUI(){
+  var s=T();
+  document.documentElement.lang = state.uiLang==="hi" ? "hi" : (state.uiLang==="ta" ? "ta" : "en");
+  document.getElementById("setupBadge").textContent = s.badge;
+  document.getElementById("welcomeTitle").innerHTML = s.welcome;
+  document.getElementById("welcomeSub").textContent = s.sub;
+  document.getElementById("defaultLangLabel").textContent = s.chooseDefault;
+  document.getElementById("learnLangLabel").textContent = s.chooseLearn;
+  document.getElementById("defaultNote").textContent = s.defaultNote;
+  document.getElementById("learnNote").textContent = s.learnNote;
+  document.getElementById("startText").textContent = s.start;
+  document.getElementById("changeLangText").textContent = s.languages;
+  document.getElementById("listBackText").textContent = s.back;
+  document.getElementById("searchInput").setAttribute("placeholder", s.searchPh);
+  document.getElementById("listSearchInput").setAttribute("placeholder", s.listSearchPh);
+  var ln=LANGS[state.learnLang].name;
+  document.getElementById("rowTitle1").textContent = s.learnBasic+" — "+ln;
+  document.getElementById("rowDesc1").textContent = s.basicDesc;
+  document.getElementById("rowTitle2").textContent = s.nextLevel+" · "+(state.uiLang==="en"?"Phrases":s.phrases);
+  document.getElementById("rowDesc2").textContent = s.phrasesDesc;
+  document.getElementById("rowTitle3").textContent = s.nextLevel+" · "+(state.uiLang==="en"?"Sentences":s.sentences);
+  document.getElementById("rowDesc3").textContent = s.sentencesDesc;
+  document.getElementById("rowTitle4").textContent = s.learned;
+  document.getElementById("rowDesc4").textContent = s.learnedDesc;
+  updateCounts();
+  document.getElementById("pageFooter").textContent = s.footer;
+  document.querySelectorAll("[data-pager-prev]").forEach(function(el){ el.textContent = s.prev; });
+  document.querySelectorAll("[data-pager-next]").forEach(function(el){ el.textContent = s.next; });
+  refresh();
+}
+
+/* ============ NAVIGATION ============ */
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(function(sc){ sc.classList.toggle("active", sc.id===id); });
+  document.body.classList.toggle("locked", id==="page-setup");
+  window.scrollTo(0,0);
+}
+document.getElementById("defaultLang").addEventListener("change", function(){
+  state.uiLang = this.value;
+  if(state.learnLang===state.uiLang){
+    state.learnLang = state.uiLang==="en" ? "hi" : "en";
+    document.getElementById("learnLang").value = state.learnLang;
+  }
+  applyUI();
+});
+document.getElementById("learnLang").addEventListener("change", function(){
+  state.learnLang = this.value;
+  if(state.learnLang===state.uiLang){
+    state.uiLang = state.learnLang==="en" ? "hi" : "en";
+    document.getElementById("defaultLang").value = state.uiLang;
+  }
+  applyUI();
+});
+document.getElementById("startBtn").addEventListener("click", function(){ applyUI(); showScreen("page-home"); });
+document.getElementById("changeLangBtn").addEventListener("click", function(){ showScreen("page-setup"); });
+document.getElementById("listBackBtn").addEventListener("click", function(){ showScreen("page-home"); });
+document.getElementById("listPrevBtn").addEventListener("click", function(){
+  if(state.page>1){ state.page--; renderList(); window.scrollTo(0,0); }
+});
+document.getElementById("listNextBtn").addEventListener("click", function(){
+  state.page++; renderList(); window.scrollTo(0,0);
+});
+document.getElementById("searchPrevBtn").addEventListener("click", function(){
+  if(state.spage>1){ state.spage--; renderSearch(); }
+});
+document.getElementById("searchNextBtn").addEventListener("click", function(){
+  state.spage++; renderSearch();
+});
+function openLevel(lv){
+  state.level = lv;
+  state.lq = ""; state.page = 1;
+  var li=document.getElementById("listSearchInput");
+  li.value="";
+  document.getElementById("listSearchClear").classList.remove("show");
+  renderList();
+  showScreen("page-list");
+}
+document.querySelectorAll("[data-open-level]").forEach(function(b){
+  b.addEventListener("click", function(){ openLevel(Number(b.getAttribute("data-open-level"))); });
+});
+document.getElementById("learntChip").addEventListener("click", function(){ openLevel(4); });
+
+/* ============ SEARCH (all words in the app) ============ */
+var searchInput=document.getElementById("searchInput");
+var searchClear=document.getElementById("searchClear");
+searchInput.addEventListener("input", function(){
+  state.q = searchInput.value.trim(); state.spage = 1;
+  var has = state.q.length>0;
+  document.getElementById("levelRows").hidden = has;
+  document.getElementById("pageFooter").hidden = has;
+  document.getElementById("searchResults").hidden = !has;
+  searchClear.classList.toggle("show", has);
+  renderSearch();
+});
+searchClear.addEventListener("click", function(){
+  searchInput.value=""; state.q="";
+  document.getElementById("levelRows").hidden=false;
+  document.getElementById("pageFooter").hidden=false;
+  document.getElementById("searchResults").hidden=true;
+  searchClear.classList.remove("show");
+  searchInput.focus();
+});
+
+/* ============ SEARCH INSIDE A SECTION (level page) ============ */
+var listSearchInput=document.getElementById("listSearchInput");
+var listSearchClear=document.getElementById("listSearchClear");
+listSearchInput.addEventListener("input", function(){
+  state.lq = listSearchInput.value.trim(); state.page = 1;
+  listSearchClear.classList.toggle("show", state.lq.length>0);
+  renderList();
+});
+listSearchClear.addEventListener("click", function(){
+  listSearchInput.value=""; state.lq="";
+  listSearchClear.classList.remove("show");
+  renderList();
+  listSearchInput.focus();
+});
+
+/* ============ INIT ============ */
+applyUI();
+showScreen("page-setup");
+</script>
+</body>
+</html>

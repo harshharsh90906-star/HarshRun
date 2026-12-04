@@ -109,3 +109,64 @@ workflows:
           ls -lh TurkeyClock-unsigned.ipa
     artifacts:
       - TurkeyClock-unsigned.ipa
+
+  ios-unsigned-hindi:
+    name: iOS unsigned IPA (Hindi Learning App)
+    max_build_duration: 60
+    instance_type: mac_mini_m1
+    environment:
+      node: 22
+      xcode: latest
+    scripts:
+      - name: Install dependencies
+        script: |
+          cd hindi-learning-app
+          npm ci
+          npx cap add ios
+          npx cap sync ios
+      - name: Build unsigned IPA (no Apple Developer account needed)
+        script: |
+          set -e
+          cd hindi-learning-app/ios/App
+          xcodebuild -project App.xcodeproj \
+            -target App \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
+            CONFIGURATION_BUILD_DIR="$CM_BUILD_DIR/build" \
+            build
+          APP_PATH="$CM_BUILD_DIR/build/App.app"
+          if [ ! -d "$APP_PATH" ]; then echo "ERROR: App.app not found"; ls -la "$CM_BUILD_DIR/build"; exit 1; fi
+          du -sh "$APP_PATH"
+          mkdir -p "$CM_BUILD_DIR/Payload"
+          cp -r "$APP_PATH" "$CM_BUILD_DIR/Payload/"
+          cd "$CM_BUILD_DIR" && zip -r HindiLearningApp-unsigned.ipa Payload
+          ls -lh HindiLearningApp-unsigned.ipa
+    artifacts:
+      - HindiLearningApp-unsigned.ipa
+
+  android-apk-hindi:
+    name: Android APK (Hindi Learning App)
+    max_build_duration: 60
+    instance_type: linux
+    environment:
+      node: 22
+      java: 17
+    scripts:
+      - name: Install dependencies
+        script: |
+          cd hindi-learning-app
+          npm ci
+          npx cap add android
+          npx cap sync android
+      - name: Build debug APK
+        script: |
+          set -e
+          cd hindi-learning-app/android
+          ./gradlew assembleDebug
+          ls -lh app/build/outputs/apk/debug/app-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk "$CM_BUILD_DIR/HindiLearningApp-debug.apk"
+          ls -lh "$CM_BUILD_DIR/HindiLearningApp-debug.apk"
+    artifacts:
+      - HindiLearningApp-debug.apk
