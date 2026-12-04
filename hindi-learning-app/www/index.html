@@ -208,6 +208,13 @@
   document.body.classList.add("locked");
 })();
 </script>
+<script>
+/* Zoom stays OFF: block iOS pinch-zoom gestures (Safari/WebView ignores
+   user-scalable=no, so prevent the gesture events directly). */
+document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
+document.addEventListener("gesturechange", function(e){ e.preventDefault(); });
+document.addEventListener("gestureend", function(e){ e.preventDefault(); });
+</script>
 
 <!-- ================= PAGE 1 : WELCOME + LANGUAGE PICKERS ================= -->
 <section class="screen" id="page-setup">
