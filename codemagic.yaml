@@ -126,10 +126,15 @@ workflows:
           npx cap sync ios
       - name: Generate app icons
         script: |
+          set -e
           cd hindi-learning-app
-          base64 -d assets/icon.png.b64 > assets/icon.png
-          base64 -d assets/icon-foreground.png.b64 > assets/icon-foreground.png
-          base64 -d assets/icon-background.png.b64 > assets/icon-background.png
+          # macOS base64 takes no filename argument — decode via stdin (works on macOS and Linux)
+          base64 -d < assets/icon.png.b64 > assets/icon.png
+          base64 -d < assets/icon-foreground.png.b64 > assets/icon-foreground.png
+          base64 -d < assets/icon-background.png.b64 > assets/icon-background.png
+          test -s assets/icon.png
+          test -s assets/icon-foreground.png
+          test -s assets/icon-background.png
           npx @capacitor/assets generate --ios
       - name: Build unsigned IPA (no Apple Developer account needed)
         script: |
