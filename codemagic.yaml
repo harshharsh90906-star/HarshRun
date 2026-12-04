@@ -141,10 +141,14 @@ workflows:
           du -sh "$APP_PATH"
           mkdir -p "$CM_BUILD_DIR/Payload"
           cp -r "$APP_PATH" "$CM_BUILD_DIR/Payload/"
-          cd "$CM_BUILD_DIR" && zip -r HindiLearningApp-unsigned.ipa Payload
-          ls -lh HindiLearningApp-unsigned.ipa
+          # Bump the version so this key-gate build is unmistakable
+          # (distinct from the pre-gate HindiLearningApp-unsigned.ipa).
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.1" "$CM_BUILD_DIR/Payload/App.app/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion 2" "$CM_BUILD_DIR/Payload/App.app/Info.plist"
+          cd "$CM_BUILD_DIR" && zip -r HindiLearningApp-keygate-unsigned.ipa Payload
+          ls -lh HindiLearningApp-keygate-unsigned.ipa
     artifacts:
-      - HindiLearningApp-unsigned.ipa
+      - HindiLearningApp-keygate-unsigned.ipa
 
   android-apk-hindi:
     name: Android APK (Hindi Learning App)
